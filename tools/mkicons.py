@@ -1,23 +1,27 @@
-from PIL import Image, ImageDraw, ImageFont
+"""Starter app icons: black background, glowing accent letter, small football."""
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math, os
-F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-def icon(path, c1, c2, letter, size=1024):
-    im=Image.new("RGB",(size,size)); d=ImageDraw.Draw(im)
-    for y in range(size):
-        t=y/size; d.line([(0,y),(size,y)],fill=tuple(int(c1[i]*(1-t)+c2[i]*t) for i in range(3)))
-    # soft circle glow
-    g=Image.new("L",(size,size),0); gd=ImageDraw.Draw(g); gd.ellipse([size*.55,-size*.2,size*1.2,size*.45],fill=40)
-    im.paste((255,255,255),(0,0),g)
-    f=ImageFont.truetype(F,int(size*.56)); 
-    b=d.textbbox((0,0),letter,font=f); w,h=b[2]-b[0],b[3]-b[1]
-    d.text(((size-w)/2-b[0],(size-h)/2-b[1]-size*.03),letter,font=f,fill="white")
-    # small ball bottom-right
-    r=size*.11; cx,cy=size*.72,size*.72
-    d.ellipse([cx-r,cy-r,cx+r,cy+r],fill="white",outline=c2,width=int(size*.012))
-    pts=[(cx+r*.45*math.cos(math.radians(a)),cy+r*.45*math.sin(math.radians(a))) for a in range(-90,270,72)]
-    d.polygon(pts,fill=c2)
-    im.save(path)
-    for s in (512,192,180): im.resize((s,s),Image.LANCZOS).save(path.replace("1024",str(s)))
-for kid,c1,c2,L in [("rasheed",(23,190,170),(10,95,87),"R"),("soleiman",(130,115,255),(58,47,158),"S")]:
-    os.makedirs(f"/home/user/site/{kid}",exist_ok=True)
-    icon(f"/home/user/site/{kid}/icon-1024.png",c1,c2,L)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+def icon(kid, accent, letter, size=1024):
+    im = Image.new("RGB", (size, size), (0, 0, 0))
+    glow = Image.new("RGB", (size, size), (0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([size*.15, size*.1, size*.85, size*.8], fill=tuple(int(c*.35) for c in accent))
+    im = Image.blend(im, glow.filter(ImageFilter.GaussianBlur(size*.12)), 1)
+    f = ImageFont.truetype(F, int(size*.58))
+    layer = Image.new("L", (size, size), 0); ld = ImageDraw.Draw(layer)
+    b = ld.textbbox((0, 0), letter, font=f); w, h = b[2]-b[0], b[3]-b[1]
+    pos = ((size-w)/2-b[0], (size-h)/2-b[1]-size*.04)
+    ld.text(pos, letter, font=f, fill=255)
+    im.paste(Image.new("RGB", (size, size), accent), (0, 0), layer.filter(ImageFilter.GaussianBlur(size*.03)))
+    im.paste(Image.new("RGB", (size, size), accent), (0, 0), layer)
+    d = ImageDraw.Draw(im)
+    r = size*.1; cx, cy = size*.73, size*.74
+    d.ellipse([cx-r, cy-r, cx+r, cy+r], fill="white", outline=(0, 0, 0), width=int(size*.018))
+    pts = [(cx+r*.45*math.cos(math.radians(a)), cy+r*.45*math.sin(math.radians(a))) for a in range(-90, 270, 72)]
+    d.polygon(pts, fill=(0, 0, 0))
+    out = os.path.join(ROOT, kid); os.makedirs(out, exist_ok=True)
+    im.save(os.path.join(out, "icon-1024.png"))
+    for s in (512, 192, 180): im.resize((s, s), Image.LANCZOS).save(os.path.join(out, f"icon-{s}.png"))
+icon("rasheed", (139, 92, 246), "R")
+icon("soleiman", (255, 0, 0), "S")
