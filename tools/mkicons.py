@@ -53,8 +53,8 @@ def house(size=1024, accent=(47, 134, 214), name="family"):
         roof = [(c - s*.42, c - s*.02), (c, c - s*.40), (c + s*.42, c - s*.02)]
         d.line(roof, fill=255, width=int(s*.07), joint="curve")
         d.rectangle([c - s*.30, c - s*.06, c + s*.30, c + s*.36], outline=255, width=int(s*.07))
-        f = ImageFont.truetype(F, int(s*.30)); b = d.textbbox((0, 0), "F", font=f)
-        d.text((c - (b[2]-b[0])/2 - b[0], c + s*.15 - (b[3]-b[1])/2 - b[1]), "F", font=f, fill=255)
+        f = ImageFont.truetype(F, int(s*.30)); b = d.textbbox((0, 0), "N", font=f)
+        d.text((c - (b[2]-b[0])/2 - b[0], c + s*.15 - (b[3]-b[1])/2 - b[1]), "N", font=f, fill=255)
         im.paste(Image.new("RGB", (sz, sz), accent), (0, 0), m.filter(ImageFilter.GaussianBlur(sz*.02)))
         im.paste(Image.new("RGB", (sz, sz), accent), (0, 0), m)
         return im

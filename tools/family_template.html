@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Family app</title>
+<title>Nomad</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Family app">
+<meta name="apple-mobile-web-app-title" content="Nomad">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .boyhd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .boyhd .big{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 26px Anton,Impact,sans-serif;background:var(--k);color:var(--kon);box-shadow:0 0 20px color-mix(in srgb,var(--k) 40%,transparent)}
 .boyhd b{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;display:block}.boyhd small{color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .st{border-radius:14px;padding:10px;background:var(--s2);text-align:center}
 .st .v{font:400 30px/1.1 Anton,Impact,sans-serif}.st .l{font-size:12px;color:var(--mute)}
 .nx{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--k) 12%,var(--s1));border:1px solid color-mix(in srgb,var(--k) 35%,transparent);font-size:14.5px}
@@ -122,9 +122,9 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 <body>
 <section id="lock">
   <form class="lockbox" id="lockform" autocomplete="on">
-    <h1>Family<span>.</span></h1>
+    <h1>Nomad<span>.</span></h1>
     <p>School, homework and football for Rasheed and Soleiman.</p>
-    <input type="text" name="username" value="Family app" autocomplete="username" hidden>
+    <input type="text" name="username" value="Nomad" autocomplete="username" hidden>
     <input type="password" id="pw" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
     <label><input type="checkbox" id="remember" checked> Remember on this device</label>
     <button class="btn" type="submit" id="unlockbtn">🔓 Unlock</button>
@@ -135,7 +135,7 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 <div id="app" hidden>
 <div class="wrap">
   <header class="hd">
-    <div><div class="date" id="today"></div><h1>Family<span>.</span></h1><div class="sub" id="upd"></div></div>
+    <div><div class="date" id="today"></div><h1>Nomad<span>.</span></h1><div class="sub" id="upd"></div></div>
     <div class="tools"><a class="ghost" href="https://e020000a.index-education.net/pronote/mobile.parent.html" target="_blank" rel="noopener">🎓 Pronote ↗</a><button class="ghost" id="lockbtn" type="button">🔒 Lock</button></div>
   </header>
   <nav role="tablist" aria-label="Views">
@@ -223,7 +223,6 @@ function familyView() {
   const soon = add(today, 7), al = [];
   D.agenda.filter(a => a.start >= today && a.start <= soon && exam(a)).forEach(a => al.push([a.start, a.who, '📝', 'var(--bad)', a.title, rel(a.start) + (a.time ? ' · ' + a.time : '')]));
   D.homework.filter(h => h.test && h.due >= today && h.due <= soon).forEach(h => al.push([h.due, h.kid, sj(h.subject)[0], 'var(--bad)', sj(h.subject)[1] + ' test', rel(h.due)]));
-  ['Rasheed', 'Soleiman'].forEach(k => { const v = D.carnet.filter(c => c.kid === k && c.action); if (v.length) al.push(['z', k, '🩺', 'var(--warn)', `${v.length} absence${v.length > 1 ? 's' : ''} / lateness to justify`, 'Send a note to school']); });
   al.sort((a, b) => a[0].localeCompare(b[0]));
   let h = `<h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small></div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
   h += `<h2>🗓️ The next 7 days <small><span style="color:var(--r)">●</span> Rasheed &nbsp;<span style="color:var(--s)">●</span> Soleiman</small></h2><div class="week">`;
@@ -240,7 +239,7 @@ function familyView() {
   [['Rasheed', '6ème · 6B'], ['Soleiman', '3ème · 3C']].forEach(([k, c]) => {
     const s = summary(k);
     h += `<div class="card boy ${KC[k]}"><div class="boyhd"><div class="big">${k[0]}</div><div><b>${k}</b><small>${c}</small></div></div>
-      <div class="stats"><div class="st"><div class="v" style="color:${tone(s.avg, s.cls)}">${f1(s.avg)}</div><div class="l">average /20 · class ${f1(s.cls)}</div></div><div class="st"><div class="v">${s.hw}</div><div class="l">homework to do</div></div><div class="st"><div class="v" style="color:${s.just ? 'var(--bad)' : 'var(--ok)'}">${s.just}</div><div class="l">to justify</div></div></div>
+      <div class="stats"><div class="st"><div class="v" style="color:${tone(s.avg, s.cls)}">${f1(s.avg)}</div><div class="l">average /20 · class ${f1(s.cls)}</div></div><div class="st"><div class="v">${s.hw}</div><div class="l">homework to do</div></div></div>
       <div class="nx"><span class="k">NEXT UP</span>${nextFor(k).map(x => esc(T(x))).join('<br>') || 'Nothing planned'}</div>
       <button class="open" data-go="${k}">Open ${k} →</button></div>`;
   });
@@ -263,8 +262,8 @@ function kidView(k) {
   h += `<div class="grid2"><div><h2>🕗 School day <small>${tt.length ? fmt(tt[0].date) : ''}</small></h2>` + tt.map(r => { const [i, n, c] = sj(r.subject); return `<div class="slot${r.status ? ' off' : ''}"><div class="t">${T(r.start)}<br>${T(r.end)}</div><div class="ico" style="--sc:${c}">${i}</div><div><b>${esc(n)}</b>${r.teacher ? `<small>${esc([r.teacher, r.room].filter(Boolean).join(' · '))}</small>` : ''}${r.status ? `<span class="w">⚠ ${r.status === 'Prof absent' ? 'Teacher absent' : r.status === 'Cours annulé' ? 'Class cancelled' : esc(r.status)}</span>` : ''}</div></div>`; }).join('');
   const fb = D.football.filter(f => f.kid === k);
   h += `</div><div><h2>⚽ Football <small>weekly</small></h2><div class="fw">${['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${fb.some(f => f.dayNum === i) ? ' on' : ''}">${l}</div>`).join('')}</div>` + fb.map(f => `<div class="row"><div class="ico" style="--sc:var(--k)">⚽</div><div class="tx"><b>${DN[f.dayNum]} · ${esc(T(f.gather ? 'be there ' + f.gather + ', starts ' + f.start : f.start + (f.end ? ' – ' + f.end : '')))}</b><small>📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}</small></div></div>`).join('');
-  const cn = D.carnet.filter(c => c.kid === k);
-  h += `<h2>🗂️ Attendance &amp; behaviour</h2>` + (cn.length ? cn.map(c => `<div class="row"><span class="dot" style="--t:${c.action ? 'var(--bad)' : /justifi/.test(c.type) ? 'var(--ok)' : 'var(--warn)'}"></span><div class="tx">${esc(c.type)}${c.detail ? ' · ' + esc(T(c.detail.replace(/(\d{1,2})h(\d{2})/g, '$1:$2'))) : ''}</div><small>${fmt(c.date)}</small></div>`).join('') : '<div class="card empty">Nothing recorded 👍</div>');
+  const cn = D.carnet.filter(c => c.kid === k && !/absence|retard/i.test(c.type));
+  h += `<h2>🗂️ Behaviour notes</h2>` + (cn.length ? cn.map(c => `<div class="row"><span class="dot" style="--t:${c.action ? 'var(--bad)' : /justifi/.test(c.type) ? 'var(--ok)' : 'var(--warn)'}"></span><div class="tx">${esc(c.type)}${c.detail ? ' · ' + esc(T(c.detail.replace(/(\d{1,2})h(\d{2})/g, '$1:$2'))) : ''}</div><small>${fmt(c.date)}</small></div>`).join('') : '<div class="card empty">No behaviour notes 👍</div>');
   const rs = D.resources.filter(r => r.kid === k);
   h += `<h2>📂 Teachers' material</h2>` + (rs.length ? rs.map(r => { const [i, n, c] = sj(r.subject), ok = r.url && /^https?:\/\//.test(r.url); return `<a class="row" href="${esc(ok ? r.url : 'https://e020000a.index-education.net/pronote/mobile.parent.html')}" target="_blank" rel="noopener"><div class="ico" style="--sc:${c}">${i}</div><div class="tx">${esc(r.name)}<small>${esc(n)} · ${fmt(r.date)}${ok ? '' : ' · in Pronote'}</small></div><span style="color:var(--k);font-weight:700">↗</span></a>`; }).join('') : '<div class="card empty">Nothing new</div>');
   return h + '</div></div></div>';
