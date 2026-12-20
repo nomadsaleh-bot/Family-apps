@@ -25,3 +25,20 @@ def icon(kid, accent, letter, size=1024):
     for s in (512, 192, 180): im.resize((s, s), Image.LANCZOS).save(os.path.join(out, f"icon-{s}.png"))
 icon("rasheed", (137, 207, 240), "R")
 icon("soleiman", (255, 0, 0), "S")
+
+def maskable(kid, accent, letter, size=512):
+    """Full-bleed icon with the letter inside Android's 80% safe circle."""
+    im = Image.new("RGB", (size, size), (0, 0, 0))
+    glow = Image.new("RGB", (size, size), (0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([size*.2, size*.2, size*.8, size*.8], fill=tuple(int(c*.4) for c in accent))
+    im = Image.blend(im, glow.filter(ImageFilter.GaussianBlur(size*.1)), 1)
+    f = ImageFont.truetype(F, int(size*.40))
+    layer = Image.new("L", (size, size), 0); ld = ImageDraw.Draw(layer)
+    b = ld.textbbox((0, 0), letter, font=f); w, h = b[2]-b[0], b[3]-b[1]
+    ld.text(((size-w)/2-b[0], (size-h)/2-b[1]), letter, font=f, fill=255)
+    im.paste(Image.new("RGB", (size, size), accent), (0, 0), layer.filter(ImageFilter.GaussianBlur(size*.025)))
+    im.paste(Image.new("RGB", (size, size), accent), (0, 0), layer)
+    im.save(os.path.join(ROOT, kid, "icon-maskable-512.png"))
+    im.resize((192, 192), Image.LANCZOS).save(os.path.join(ROOT, kid, "icon-maskable-192.png"))
+maskable("rasheed", (137, 207, 240), "R")
+maskable("soleiman", (255, 0, 0), "S")

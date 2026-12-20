@@ -200,7 +200,8 @@ $('next').innerHTML = nx.length ? nx.slice(0, 2).map(x => `<p>${esc(T(x[2]))}</p
 
 PWA = """<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -220,7 +221,8 @@ for name, k in KIDS.items():
            .replace("__UPDATED__", "Sun 20 Dec 2026, 2 PM")
            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
+    SW = "<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>\n</body>"
     open(os.path.join(ROOT, "build", f"kid_{name.lower()}.html"), "w").write(out)
-    site = out.replace('<meta name="theme-color"', PWA + '<meta name="theme-color"', 1).replace('initial-scale=1"', 'initial-scale=1, viewport-fit=cover"', 1)
+    site = out.replace('<meta name="theme-color"', PWA + '<meta name="theme-color"', 1).replace('initial-scale=1"', 'initial-scale=1, viewport-fit=cover"', 1).replace('</body>', SW, 1)
     open(os.path.join(ROOT, name.lower(), "index.html"), "w").write(site)
     print(name, len(out))
