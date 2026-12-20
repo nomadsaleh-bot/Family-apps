@@ -1,0 +1,79 @@
+[
+{
+"kid": "Rasheed",
+"due": "2026-12-21",
+"subject": "ARABE PN",
+"text": "تم اليوم عمل مراجعة على دروس القراءة وتم حل تدريبات على القراءة والنحو",
+"files": [],
+"done": false,
+"test": false
+},
+{
+"kid": "Rasheed",
+"due": "2026-12-21",
+"subject": "RELIGION PN",
+"text": "برجاء إحضار كتاب الدين يوم الأحد القادم",
+"files": [],
+"done": false,
+"test": false
+},
+{
+"kid": "Rasheed",
+"due": "2026-12-22",
+"subject": "MATHEMATIQUES",
+"text": "Évaluation sur le chapitre 5 : les fractions. Révisions avec corrigés jointes.",
+"files": [
+"correction de la révision 1.pdf",
+"correction de la révision 2.pdf",
+"correction de la révision 3.pdf",
+"correction du devoir 1.pdf",
+"correction du devoir 2.pdf",
+"correction du devoir 3.pdf",
+"devoir fractions.pdf",
+"Revision_fractions.pdf"
+],
+"done": false,
+"test": true
+},
+{
+"kid": "Rasheed",
+"due": "2027-01-10",
+"subject": "ANGLAIS",
+"text": "CW: Listening p24, Speaking 25 C, D. HW: P 14 (A-B). Audio tracks attached.",
+"files": [
+"Close-up A1+ WB_Track 2.1.mp3",
+"Close-up A1+ WB_Track 2.2.mp3"
+],
+"done": false,
+"test": false
+},
+{
+"kid": "Rasheed",
+"due": "2027-01-10",
+"subject": "TECHNOLOGIE",
+"text": "Évaluation sur le chapitre des objets techniques : réviser les deux synthèses.",
+"files": [],
+"done": false,
+"test": true
+},
+{
+"kid": "Rasheed",
+"due": "2027-01-11",
+"subject": "ANGLAIS",
+"text": "CW: Quiz 2. HW (winter break): read Wonder p.52–162 and answer the questions (paper sent home + attached).",
+"files": [
+"Wonder questions (paper sent home)"
+],
+"done": false,
+"test": false
+},
+{
+"kid": "Soleiman",
+"due": "2026-12-21",
+"subject": "HISTOIRE-GEOGRAPHIE",
+"text": "Examen DNB Histoire-Géo-EMC : Ch.1 la Première Guerre mondiale ; Ch.2 régimes totalitaires et démocraties fragilisées (France, Espagne) ; Ch.11 les aires urbaines en France ; Thème 1 les règles du jeu démocratique. Étudier les dates, les documents vus en classe et la carte des aires urbaines.",
+"files": [],
+"done": false,
+"test": true
+}
+]

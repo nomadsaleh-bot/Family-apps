@@ -1,0 +1,58 @@
+[
+{
+"start": "2026-12-21",
+"end": "2026-12-21",
+"title": "Épreuve commune 3e Mathématiques",
+"time": "08:15–10:15",
+"who": "Soleiman"
+},
+{
+"start": "2026-12-21",
+"end": "2026-12-21",
+"title": "Épreuve commune 3e Histoire-Géo-EMC",
+"time": "10:45–12:45",
+"who": "Soleiman"
+},
+{
+"start": "2026-12-23",
+"end": "2027-01-09",
+"title": "Vacances de fin d'année",
+"time": null,
+"who": "Both"
+},
+{
+"start": "2027-01-28",
+"end": "2027-01-28",
+"title": "Fête de la police (off)",
+"time": null,
+"who": "Both"
+},
+{
+"start": "2027-02-21",
+"end": "2027-02-25",
+"title": "Examens mensuels Arabe & Religion (secondaire)",
+"time": null,
+"who": "Soleiman"
+},
+{
+"start": "2027-03-05",
+"end": "2027-03-13",
+"title": "Vacances de printemps / Aïd el-Fitr",
+"time": null,
+"who": "Both"
+},
+{
+"start": "2027-04-11",
+"end": "2027-04-15",
+"title": "Examens mensuels Arabe & Religion (secondaire)",
+"time": null,
+"who": "Soleiman"
+},
+{
+"start": "2027-04-25",
+"end": "2027-05-03",
+"title": "Vacances de Pâques",
+"time": null,
+"who": "Both"
+}
+]

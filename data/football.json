@@ -1,0 +1,90 @@
+[
+{
+"kid": "Rasheed",
+"day": "Sun",
+"dayNum": 0,
+"gather": "16:45",
+"start": "17:00",
+"end": null,
+"place": "New Giza Club",
+"kit": "White kit",
+"note": null
+},
+{
+"kid": "Rasheed",
+"day": "Mon",
+"dayNum": 1,
+"gather": "18:00",
+"start": "18:30",
+"end": null,
+"place": "Al-Alsun School",
+"kit": "Navy kit",
+"note": null
+},
+{
+"kid": "Rasheed",
+"day": "Wed",
+"dayNum": 3,
+"gather": "18:00",
+"start": "18:15",
+"end": null,
+"place": "New Giza Club",
+"kit": "White kit + both shoes",
+"note": "Fitness"
+},
+{
+"kid": "Rasheed",
+"day": "Sat",
+"dayNum": 6,
+"gather": "19:00",
+"start": "19:15",
+"end": "20:30",
+"place": "New Giza Club",
+"kit": null,
+"note": "Individual skills, whole team"
+},
+{
+"kid": "Soleiman",
+"day": "Mon",
+"dayNum": 1,
+"gather": null,
+"start": "19:00",
+"end": "21:15",
+"place": "New Giza Club",
+"kit": "Navy kit",
+"note": null
+},
+{
+"kid": "Soleiman",
+"day": "Tue",
+"dayNum": 2,
+"gather": null,
+"start": "19:00",
+"end": "22:00",
+"place": "Al-Alsun School",
+"kit": "White kit",
+"note": null
+},
+{
+"kid": "Soleiman",
+"day": "Thu",
+"dayNum": 4,
+"gather": null,
+"start": "19:00",
+"end": "21:45",
+"place": "New Giza Club",
+"kit": "Navy kit",
+"note": null
+},
+{
+"kid": "Soleiman",
+"day": "Fri",
+"dayNum": 5,
+"gather": null,
+"start": "13:45",
+"end": "17:00",
+"place": "New Giza Club → Al-Alsun School",
+"kit": "White kit",
+"note": null
+}
+]
