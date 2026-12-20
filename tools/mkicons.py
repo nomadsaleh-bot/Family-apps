@@ -23,5 +23,5 @@ def icon(kid, accent, letter, size=1024):
     out = os.path.join(ROOT, kid); os.makedirs(out, exist_ok=True)
     im.save(os.path.join(out, "icon-1024.png"))
     for s in (512, 192, 180): im.resize((s, s), Image.LANCZOS).save(os.path.join(out, f"icon-{s}.png"))
-icon("rasheed", (139, 92, 246), "R")
+icon("rasheed", (137, 207, 240), "R")
 icon("soleiman", (255, 0, 0), "S")

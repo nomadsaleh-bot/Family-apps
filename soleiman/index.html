@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--a:#ff0000;--a2:#7a0000;--bg:#000;--s1:#0c0c0e;--s2:#141417;--line:#222227;--ink:#f6f6f8;--mute:#8d8d98;--warn:#ffb020;--ok:#3ddc84}
+:root{color-scheme:dark;--a:#ff0000;--on:#ffffff;--a2:#7a0000;--bg:#000;--s1:#0c0c0e;--s2:#141417;--line:#222227;--ink:#f6f6f8;--mute:#8d8d98;--warn:#ffb020;--ok:#3ddc84}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:-20% -20% auto auto;width:90vw;height:90vw;max-width:700px;max-height:700px;background:radial-gradient(circle,color-mix(in srgb,var(--a) 28%,transparent),transparent 65%);pointer-events:none;z-index:0}
@@ -34,7 +34,7 @@ h1 span{color:var(--a);text-shadow:0 0 28px color-mix(in srgb,var(--a) 55%,trans
 .next .k{font-size:12px;font-weight:700;color:var(--a);margin-bottom:6px;letter-spacing:.04em}
 .next p{margin:0;font-size:17px;font-weight:600}
 .next p+p{margin-top:6px;font-size:15px;font-weight:400;color:#cfcfd6}
-.pro{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;border-radius:14px;background:var(--a);color:#fff;font-weight:700;font-size:15px;text-decoration:none;min-height:46px;box-shadow:0 8px 24px color-mix(in srgb,var(--a) 40%,transparent)}
+.pro{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;border-radius:14px;background:var(--a);color:var(--on);font-weight:700;font-size:15px;text-decoration:none;min-height:46px;box-shadow:0 8px 24px color-mix(in srgb,var(--a) 40%,transparent)}
 nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;gap:8px;overflow-x:auto;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));max-width:640px;margin:0 auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line);min-height:40px}
@@ -47,14 +47,14 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:none;background:color-mix(in srgb,var(--sc) 24%,var(--s1));border:1px solid color-mix(in srgb,var(--sc) 40%,transparent)}
 .nm{font-weight:700;flex:1;font-size:16.5px}
 .due{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:10px;white-space:nowrap;border:1px solid var(--line);color:#d8d8de}
-.due.hot{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 0 16px color-mix(in srgb,var(--a) 50%,transparent)}
+.due.hot{background:var(--a);border-color:var(--a);color:var(--on);box-shadow:0 0 16px color-mix(in srgb,var(--a) 50%,transparent)}
 .due.soon{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
 .test{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#fff;background:color-mix(in srgb,var(--a) 30%,var(--s2));border:1px solid var(--a);padding:3px 10px;border-radius:8px}
 .txt{margin:10px 0 0;font-size:15px;color:#dcdce2;overflow-wrap:anywhere}
 .files{display:grid;gap:6px;margin-top:12px}
 .file{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;font-size:14px;text-decoration:none;background:var(--s2);border:1px solid var(--line);min-height:46px;overflow-wrap:anywhere}
 .file span:last-child{margin-left:auto;color:var(--a);font-weight:700}
-.slot{display:grid;grid-template-columns:52px 44px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:6px}
+.slot{display:grid;grid-template-columns:66px 44px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:6px}
 .slot.now{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 0 22px color-mix(in srgb,var(--a) 30%,transparent)}
 .slot .t{font-size:13px;color:var(--mute);line-height:1.25;font-variant-numeric:tabular-nums}
 .slot b{display:block;font-weight:700}.slot small{color:var(--mute);font-size:13px}
@@ -63,7 +63,7 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .res .r{flex:1}.res b{display:block;font-weight:600;overflow-wrap:anywhere}.res small{color:var(--mute);font-size:13px}.res .go{color:var(--a);font-weight:700;font-size:13px;white-space:nowrap}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .wd{text-align:center;border-radius:12px;padding:10px 0;font:400 18px Anton,Impact,sans-serif;color:#4a4a52;background:var(--s1);border:1px solid var(--line)}
-.wd.on{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 0 16px color-mix(in srgb,var(--a) 45%,transparent)}
+.wd.on{background:var(--a);color:var(--on);border-color:var(--a);box-shadow:0 0 16px color-mix(in srgb,var(--a) 45%,transparent)}
 .wd.today{outline:2px solid #fff;outline-offset:2px}
 .fb{display:flex;gap:14px;align-items:center}
 .fb .day{width:60px;flex:none;text-align:center;border-radius:14px;padding:8px 0;background:color-mix(in srgb,var(--a) 20%,var(--s1));border:1px solid color-mix(in srgb,var(--a) 45%,transparent);font:400 20px Anton,Impact,sans-serif;text-transform:uppercase}
@@ -71,7 +71,7 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .fb b{font-size:17px}.fb .meta{color:var(--mute);font-size:13.5px}
 .cal{display:flex;gap:14px;align-items:center}
 .pg{width:56px;flex:none;border-radius:12px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--s2)}
-.pg .m{background:var(--a);color:#fff;font-size:11px;font-weight:700;padding:3px 0;text-transform:uppercase}.pg .d{font:400 24px Anton,Impact,sans-serif;padding:3px 0 5px}
+.pg .m{background:var(--a);color:var(--on);font-size:11px;font-weight:700;padding:3px 0;text-transform:uppercase}.pg .d{font:400 24px Anton,Impact,sans-serif;padding:3px 0 5px}
 .cal small{display:block;color:var(--mute);font-size:13px}
 .empty{color:var(--mute);text-align:center;padding:18px}
 footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
@@ -110,6 +110,7 @@ const SUBJ = {MATHEMATIQUES:['📐','Maths','#3b82f6'],FRANCAIS:['📖','França
 const sj = s => SUBJ[s] || ['📘', s, '#64748b'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
+const T = s => String(s ?? '').replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) => { h = +h; return `${h % 12 || 12}:${mi} ${h < 12 ? 'AM' : 'PM'}`; });
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const U = s => new Date(s + 'T00:00:00Z');
@@ -141,7 +142,7 @@ $('tt').innerHTML = tt.length ? tt.map(r => {
   const [i, n, c] = sj(r.subject);
   const w = r.status ? `<span class="w">⚠ ${esc(r.status === 'Prof absent' ? 'Teacher absent' : r.status === 'Cours annulé' ? 'Class cancelled' : r.status)}</span>` : '';
   const hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`, isNow = r.date === today && hm >= r.start && hm < r.end && !r.status;
-  return `<div class="slot${r.status ? ' off' : ''}${isNow ? ' now' : ''}" style="--sc:${c}"><div class="t">${esc(r.start)}<br>${esc(r.end)}</div><div class="ico">${i}</div><div><b>${esc(n)}</b>${r.teacher || r.room ? `<small>${esc([r.teacher, r.room].filter(Boolean).join(' · '))}</small>` : ''}${w}</div></div>`;
+  return `<div class="slot${r.status ? ' off' : ''}${isNow ? ' now' : ''}" style="--sc:${c}"><div class="t">${esc(T(r.start))}<br>${esc(T(r.end))}</div><div class="ico">${i}</div><div><b>${esc(n)}</b>${r.teacher || r.room ? `<small>${esc([r.teacher, r.room].filter(Boolean).join(' · '))}</small>` : ''}${w}</div></div>`;
 }).join('') : '<div class="card empty">No lessons.</div>';
 
 // resources
@@ -155,7 +156,7 @@ const fbs = DATA.football.slice().sort((a, b) => ((a.dayNum - now.getDay() + 7) 
 $('fweek').innerHTML = ['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${DATA.football.some(f => f.dayNum === i) ? ' on' : ''}${i === now.getDay() ? ' today' : ''}" aria-label="${DN[i]}">${l}</div>`).join('');
 $('fb').innerHTML = fbs.length ? fbs.map(f => {
   const isToday = f.dayNum === now.getDay();
-  const time = f.gather ? `Be there ${f.gather} · starts ${f.start}${f.end ? ' · ends ' + f.end : ''}` : `${f.start}${f.end ? ' – ' + f.end : ''}`;
+  const time = T(f.gather ? `Be there ${f.gather} · starts ${f.start}${f.end ? ' · ends ' + f.end : ''}` : `${f.start}${f.end ? ' – ' + f.end : ''}`);
   return `<div class="card fb"><div class="day">${DN[f.dayNum].slice(0,3)}<small>${isToday ? 'today' : ''}</small></div><div><b>${esc(time)}</b><div class="meta">📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}${f.note ? ' · ' + esc(f.note) : ''}</div></div></div>`;
 }).join('') : '<div class="card empty">No training saved yet.</div>';
 
@@ -164,7 +165,7 @@ const cal = DATA.agenda.filter(a => a.end >= today);
 $('cal').innerHTML = cal.length ? cal.map(a => {
   const d = U(a.start);
   const icon = exam(a) ? '📝' : a.start !== a.end ? '🏖️' : '📌';
-  return `<div class="card cal"><div class="pg"><div class="m">${MO[d.getUTCMonth()]}</div><div class="d">${d.getUTCDate()}</div></div><div><b>${icon} ${esc(a.title)}</b><small>${a.start !== a.end ? 'until ' + esc(fmt(a.end)) : esc(rel(a.start))}${a.time ? ' · ' + esc(a.time) : ''}</small></div></div>`;
+  return `<div class="card cal"><div class="pg"><div class="m">${MO[d.getUTCMonth()]}</div><div class="d">${d.getUTCDate()}</div></div><div><b>${icon} ${esc(a.title)}</b><small>${a.start !== a.end ? 'until ' + esc(fmt(a.end)) : esc(rel(a.start))}${a.time ? ' · ' + esc(T(a.time)) : ''}</small></div></div>`;
 }).join('') : '';
 
 // next up
@@ -174,7 +175,7 @@ DATA.agenda.filter(a => a.start >= today && exam(a)).forEach(a => nx.push([a.sta
 hw.filter(h => !h.test).slice(0, 1).forEach(h => nx.push([h.due, 2, `${rel(h.due)}: ${sj(h.subject)[1]} homework`]));
 for (let i = 0; i < 7; i++) { const d = add(today, i), f = DATA.football.find(x => x.dayNum === U(d).getUTCDay()); if (f) { nx.push([d, 1, `${rel(d)}: ⚽ ${f.gather ? 'be there ' + f.gather : 'training ' + f.start} at ${f.place}`]); break; } }
 nx.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
-$('next').innerHTML = nx.length ? nx.slice(0, 2).map(x => `<p>${esc(x[2])}</p>`).join('') : '<p>Nothing planned. Enjoy! 🎉</p>';
+$('next').innerHTML = nx.length ? nx.slice(0, 2).map(x => `<p>${esc(T(x[2]))}</p>`).join('') : '<p>Nothing planned. Enjoy! 🎉</p>';
 }
 </script>
 </body>
