@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family app</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Family app">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#2f86d6;--on:#ffffff;--r:#89cff0;--s:#ff2a2a;--bg:#000;--s1:#0c0c0e;--s2:#141417;--line:#222227;--ink:#f6f6f8;--mute:#8d8d98;--warn:#ffb020;--bad:#ff4d4d;--ok:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:-25% -20% auto auto;width:90vw;height:90vw;max-width:760px;max-height:760px;background:radial-gradient(circle,color-mix(in srgb,var(--a) 22%,transparent),transparent 65%);pointer-events:none;z-index:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 48px;position:relative;z-index:1}
+.k-r{--k:var(--r);--kon:#04121b}.k-s{--k:var(--s);--kon:#fff}.k-b{--k:var(--a);--kon:var(--on)}
+/* lock */
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;z-index:2}
+.lockbox{width:min(420px,100%);background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:28px}
+.lockbox h1{font:400 56px/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 6px}
+.lockbox h1 span,.hd h1 span{color:var(--a);text-shadow:0 0 26px color-mix(in srgb,var(--a) 50%,transparent)}
+.lockbox p{color:var(--mute);margin:0 0 18px}
+.lockbox input[type=password]{width:100%;font-size:17px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--ink);outline:none}
+.lockbox input[type=password]:focus{border-color:var(--a)}
+.lockbox label{display:flex;gap:10px;align-items:center;margin:14px 0;color:#cfcfd6;font-size:15px}
+.lockbox input[type=checkbox]{width:20px;height:20px;accent-color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;font-weight:700;background:var(--a);color:var(--on);min-height:48px;cursor:pointer;width:100%;font-size:16px}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:10px}
+/* header */
+.hd{padding-top:max(22px,env(safe-area-inset-top));display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.date{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.date::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.hd h1{font:400 clamp(54px,12vw,96px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 0}
+.hd .sub{color:var(--mute);font-size:14px;margin-top:6px}
+.tools{display:flex;gap:8px}
+.ghost{border:1px solid var(--line);background:var(--s1);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:18px -18px 0;padding:10px 18px;padding-top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;cursor:pointer;min-height:44px}
+.tab .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,var(--s2));color:var(--k);font-weight:700}
+.tab[aria-selected=true]{background:var(--k);color:var(--kon);border-color:var(--k);box-shadow:0 0 20px color-mix(in srgb,var(--k) 40%,transparent)}
+.tab[aria-selected=true] .av{background:rgba(0,0,0,.18);color:var(--kon)}
+h2{font:700 22px "Space Grotesk",sans-serif;margin:30px 2px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.stripe::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--k))}
+/* alerts */
+.al{display:flex;align-items:center;gap:12px}
+.al .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none;background:color-mix(in srgb,var(--t) 18%,var(--s1));border:1px solid color-mix(in srgb,var(--t) 40%,transparent)}
+.al .tx{flex:1}.al small{display:block;color:var(--mute);font-size:13px}
+.who{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--k);color:var(--kon);white-space:nowrap}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.day.today{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 0 24px color-mix(in srgb,var(--a) 25%,transparent)}
+.day.off{background:color-mix(in srgb,var(--a) 6%,var(--s1))}
+.dn{font-size:12px;color:var(--mute)}.dd{font:400 26px/1 Anton,Impact,sans-serif;margin-bottom:4px}
+.chip{display:block;border-radius:10px;padding:6px 8px;font-size:12.5px;line-height:1.3;background:color-mix(in srgb,var(--k) 14%,var(--s1));border-left:3px solid var(--k)}
+.chip.ex{background:color-mix(in srgb,var(--bad) 16%,var(--s1));border-left-color:var(--bad)}
+.chip b{font-weight:700}
+/* boys */
+.boy{border-top:4px solid var(--k)}
+.boyhd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.boyhd .big{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 26px Anton,Impact,sans-serif;background:var(--k);color:var(--kon);box-shadow:0 0 20px color-mix(in srgb,var(--k) 40%,transparent)}
+.boyhd b{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;display:block}.boyhd small{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{border-radius:14px;padding:10px;background:var(--s2);text-align:center}
+.st .v{font:400 30px/1.1 Anton,Impact,sans-serif}.st .l{font-size:12px;color:var(--mute)}
+.nx{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--k) 12%,var(--s1));border:1px solid color-mix(in srgb,var(--k) 35%,transparent);font-size:14.5px}
+.nx .k{font-size:11px;font-weight:700;color:var(--k);display:block;margin-bottom:3px}
+.open{margin-top:12px;width:100%;background:var(--k);color:var(--kon);border:0;border-radius:12px;padding:11px;font-weight:700;cursor:pointer;min-height:44px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.ci{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--s1);border:1px solid var(--line)}
+.pg{width:54px;flex:none;border-radius:12px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--s2)}
+.pg .m{background:var(--k);color:var(--kon);font-size:11px;font-weight:700;text-transform:uppercase;padding:3px 0}.pg .d{font:400 22px Anton,Impact,sans-serif;padding:3px 0 5px}
+.ci small{display:block;color:var(--mute);font-size:12.5px}
+/* kid page */
+.top{display:flex;align-items:center;gap:12px}
+.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none;background:color-mix(in srgb,var(--sc) 24%,var(--s1));border:1px solid color-mix(in srgb,var(--sc) 40%,transparent)}
+.nm{font-weight:700;flex:1}
+.due{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:10px;white-space:nowrap;border:1px solid var(--line);color:#d8d8de}
+.due.hot{background:var(--k);border-color:var(--k);color:var(--kon)}.due.soon{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.test{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;border:1px solid var(--bad);color:#fff;background:color-mix(in srgb,var(--bad) 25%,var(--s2));padding:3px 10px;border-radius:8px}
+.txt{margin:10px 0 0;font-size:15px;color:#dcdce2;overflow-wrap:anywhere}
+.file{display:flex;gap:10px;align-items:center;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);text-decoration:none;font-size:14px;overflow-wrap:anywhere;min-height:44px}
+.file span:last-child{margin-left:auto;color:var(--k);font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:6px;text-decoration:none}
+.row .tx{flex:1;overflow-wrap:anywhere}.row small{display:block;color:var(--mute);font-size:13px}
+.score{font-weight:700;font-variant-numeric:tabular-nums;border-radius:10px;padding:5px 10px;white-space:nowrap;color:var(--t);background:color-mix(in srgb,var(--t) 15%,var(--s1));border:1px solid color-mix(in srgb,var(--t) 40%,transparent)}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.sub2{border-radius:16px;padding:12px;background:var(--s1);border:1px solid var(--line)}
+.sub2 .top b{font:400 28px Anton,Impact,sans-serif;color:var(--t)}.sub2 .top b small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
+.bar{position:relative;height:10px;border-radius:999px;background:var(--s2);margin:10px 0 6px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--t)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:#fff}
+.slot{display:grid;grid-template-columns:70px 42px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:6px}
+.slot .t{font-size:13px;color:var(--mute);line-height:1.25}.slot b{display:block}.slot small{color:var(--mute);font-size:13px}
+.slot.off{opacity:.5}.slot.off b{text-decoration:line-through}.slot .w{color:var(--warn);font-size:13px;font-weight:700;display:block}
+.fw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.wd{text-align:center;border-radius:12px;padding:10px 0;font:400 18px Anton,Impact,sans-serif;color:#4a4a52;background:var(--s1);border:1px solid var(--line)}
+.wd.on{background:var(--k);color:var(--kon);border-color:var(--k)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--t)}
+.empty{color:var(--mute);text-align:center;padding:16px}
+footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
+@media(max-width:760px){.week{grid-template-columns:1fr}.day{min-height:0;display:grid;grid-template-columns:78px 1fr;column-gap:10px}.day .dn,.day .dd{grid-column:1}.day>.chip,.day>.empty{grid-column:2}.day>.chip:first-of-type{grid-row:1}}
+@media(min-width:761px){nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin:18px 0 0;padding:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section id="lock">
+  <form class="lockbox" id="lockform" autocomplete="on">
+    <h1>Family<span>.</span></h1>
+    <p>School, homework and football for Rasheed and Soleiman.</p>
+    <input type="text" name="username" value="Family app" autocomplete="username" hidden>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+    <label><input type="checkbox" id="remember" checked> Remember on this device</label>
+    <button class="btn" type="submit" id="unlockbtn">🔓 Unlock</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+<div class="wrap">
+  <header class="hd">
+    <div><div class="date" id="today"></div><h1>Family<span>.</span></h1><div class="sub" id="upd"></div></div>
+    <div class="tools"><a class="ghost" href="https://e020000a.index-education.net/pronote/mobile.parent.html" target="_blank" rel="noopener">🎓 Pronote ↗</a><button class="ghost" id="lockbtn" type="button">🔒 Lock</button></div>
+  </header>
+  <nav role="tablist" aria-label="Views">
+    <button class="tab k-b" role="tab" data-tab="family" aria-selected="true"><span class="av">🏠</span>Family</button>
+    <button class="tab k-r" role="tab" data-tab="Rasheed" aria-selected="false"><span class="av">R</span>Rasheed</button>
+    <button class="tab k-s" role="tab" data-tab="Soleiman" aria-selected="false"><span class="av">S</span>Soleiman</button>
+  </nav>
+  <main id="view"></main>
+  <footer>Pronote data, encrypted on this page. Only your password opens it.</footer>
+</div>
+</div>
+
+<script>
+{
+const ITER = 600000;
+const ENC = __ENC__;
+const KEYSTORE = 'family-app-key';
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let D = null;
+
+async function derive(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(ENC.salt), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function open(key) {
+  const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ENC.iv) }, key, b64(ENC.data));
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+async function tryStored() {
+  try {
+    const raw = localStorage.getItem(KEYSTORE); if (!raw) return false;
+    const key = await crypto.subtle.importKey('jwk', JSON.parse(raw), { name: 'AES-GCM' }, true, ['decrypt']);
+    D = await open(key); return true;
+  } catch (e) { try { localStorage.removeItem(KEYSTORE); } catch (_) {} return false; }
+}
+$('lockform').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('err').textContent = ''; $('unlockbtn').textContent = 'Unlocking…'; $('unlockbtn').disabled = true;
+  try {
+    const key = await derive($('pw').value);
+    D = await open(key);
+    if ($('remember').checked) { try { localStorage.setItem(KEYSTORE, JSON.stringify(await crypto.subtle.exportKey('jwk', key))); } catch (_) {} }
+    $('pw').value = ''; show();
+  } catch (err) { $('err').textContent = 'Wrong password. Try again.'; }
+  $('unlockbtn').textContent = '🔓 Unlock'; $('unlockbtn').disabled = false;
+});
+$('lockbtn').addEventListener('click', () => { try { localStorage.removeItem(KEYSTORE); } catch (_) {} D = null; $('view').innerHTML = ''; $('app').hidden = true; $('lock').hidden = false; $('pw').focus(); });
+
+// ---------- helpers ----------
+const SUBJ = {MATHEMATIQUES:['📐','Maths','#3b82f6'],FRANCAIS:['📖','Français','#ef4444'],ANGLAIS:['💬','English','#0ea5e9'],ESPAGNOL:['💃','Espagnol','#f97316'],'HISTOIRE-GEOGRAPHIE':['🌍','Histoire-Géo','#a16207'],'PHYSIQUE-CHIMIE':['🧪','Physique-Chimie','#8b5cf6'],SVT:['🧬','SVT','#16a34a'],TECHNOLOGIE:['⚙️','Technologie','#64748b'],EPS:['🏃','Sport (EPS)','#22c55e'],'ARTS PLASTIQUES':['🎨','Arts plastiques','#ec4899'],'EDUCATION MUSICALE':['🎵','Musique','#d946ef'],'ARABE PN':['✍️','Arabe','#059669'],'RELIGION PN':['🕌','Religion','#0d9488'],'MATIERE SOCIALE PN':['🏛️','Études sociales','#b45309']};
+const sj = s => SUBJ[s] || ['📘', s, '#64748b'];
+const KC = { Rasheed: 'k-r', Soleiman: 'k-s', Both: 'k-b' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = s => String(s ?? '').replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) => { h = +h; return `${h % 12 || 12}:${mi} ${h < 12 ? 'AM' : 'PM'}`; });
+const pad = n => String(n).padStart(2, '0');
+const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const U = s => new Date(s + 'T00:00:00Z');
+const add = (s, n) => { const d = U(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const days = s => Math.round((U(s) - U(today)) / 864e5);
+const DN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = s => { const d = U(s); return `${DN[d.getUTCDay()].slice(0,3)} ${d.getUTCDate()} ${MO[d.getUTCMonth()]}`; };
+const rel = s => { const n = days(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n > 1 && n < 7 ? DN[U(s).getUTCDay()] : fmt(s); };
+const f1 = v => v == null || isNaN(v) ? '—' : v.toFixed(1).replace('.', ',');
+const tone = (a, c) => a == null ? 'var(--bad)' : c == null ? 'var(--mute)' : a >= c ? 'var(--ok)' : a >= c - 4 ? 'var(--warn)' : 'var(--bad)';
+const exam = a => /preuve|xamen/i.test(a.title);
+const ar = t => /[\u0600-\u06FF]/.test(t || '');
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const r1 = v => v == null ? null : Math.round(v * 10) / 10;
+
+function summary(kid) {
+  const g = D.grades.filter(x => x.kid === kid && x.score20 != null);
+  return { avg: r1(mean(g.map(x => x.score20))), cls: r1(mean(g.filter(x => x.classAvg20 != null).map(x => x.classAvg20))),
+    hw: D.homework.filter(h => h.kid === kid && !h.done && h.due >= today).length, just: D.carnet.filter(c => c.kid === kid && c.action).length };
+}
+function nextFor(kid) {
+  const out = [];
+  D.homework.filter(h => h.kid === kid && h.due >= today).forEach(h => out.push([h.due, h.test ? 0 : 2, `${h.test ? 'Test' : 'Homework'} · ${sj(h.subject)[1]}`]));
+  D.agenda.filter(a => a.who === kid && a.start >= today && exam(a)).forEach(a => out.push([a.start, 0, a.title + (a.time ? ' · ' + a.time : '')]));
+  for (let i = 0; i < 7; i++) { const d = add(today, i), f = D.football.find(x => x.kid === kid && x.dayNum === U(d).getUTCDay()); if (f) { out.push([d, 1, `⚽ ${f.gather ? 'be there ' + f.gather : f.start} · ${f.place}`]); break; } }
+  return out.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]).slice(0, 2).map(x => `${rel(x[0])}: ${x[2]}`);
+}
+
+function familyView() {
+  const soon = add(today, 7), al = [];
+  D.agenda.filter(a => a.start >= today && a.start <= soon && exam(a)).forEach(a => al.push([a.start, a.who, '📝', 'var(--bad)', a.title, rel(a.start) + (a.time ? ' · ' + a.time : '')]));
+  D.homework.filter(h => h.test && h.due >= today && h.due <= soon).forEach(h => al.push([h.due, h.kid, sj(h.subject)[0], 'var(--bad)', sj(h.subject)[1] + ' test', rel(h.due)]));
+  ['Rasheed', 'Soleiman'].forEach(k => { const v = D.carnet.filter(c => c.kid === k && c.action); if (v.length) al.push(['z', k, '🩺', 'var(--warn)', `${v.length} absence${v.length > 1 ? 's' : ''} / lateness to justify`, 'Send a note to school']); });
+  al.sort((a, b) => a[0].localeCompare(b[0]));
+  let h = `<h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small></div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
+  h += `<h2>🗓️ The next 7 days <small><span style="color:var(--r)">●</span> Rasheed &nbsp;<span style="color:var(--s)">●</span> Soleiman</small></h2><div class="week">`;
+  for (let i = 0; i < 7; i++) {
+    const d = add(today, i), dw = U(d).getUTCDay(), hol = D.agenda.find(a => a.start !== a.end && a.start <= d && a.end >= d), ch = [];
+    if (hol) ch.push(['0', 'k-b', '', '🏖️ ' + (hol.start === d ? hol.title : 'Holiday')]);
+    D.agenda.filter(a => a.start === d && exam(a)).forEach(a => ch.push([a.time || '1', 'ex ' + KC[a.who], a.who + ' · ', '📝 ' + a.title.replace(/É?preuves? communes? 3e(me)? /i, 'Exam: ') + (a.time ? ' ' + a.time : '')]));
+    D.homework.filter(x => x.due === d).forEach(x => ch.push(['2', (x.test ? 'ex ' : '') + KC[x.kid], x.kid + ' · ', sj(x.subject)[0] + ' ' + sj(x.subject)[1] + (x.test ? ' test' : ' due')]));
+    D.football.filter(f => f.dayNum === dw).forEach(f => ch.push([f.gather || f.start, KC[f.kid], f.kid + ' · ', '⚽ ' + (f.gather || f.start) + ' ' + f.place.split(' →')[0].replace(' School', '').replace(' Club', '')]));
+    ch.sort((a, b) => a[0].localeCompare(b[0]));
+    h += `<div class="day${i === 0 ? ' today' : ''}${hol ? ' off' : ''}"><div class="dn">${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DN[dw]}</div><div class="dd">${U(d).getUTCDate()} ${MO[U(d).getUTCMonth()]}</div>${ch.length ? ch.map(c => `<span class="chip ${c[1]}"><b>${esc(c[2])}</b>${esc(T(c[3]))}</span>`).join('') : '<span class="empty" style="padding:0;text-align:left">Free day</span>'}</div>`;
+  }
+  h += `</div><h2>👦 The boys</h2><div class="grid2">`;
+  [['Rasheed', '6ème · 6B'], ['Soleiman', '3ème · 3C']].forEach(([k, c]) => {
+    const s = summary(k);
+    h += `<div class="card boy ${KC[k]}"><div class="boyhd"><div class="big">${k[0]}</div><div><b>${k}</b><small>${c}</small></div></div>
+      <div class="stats"><div class="st"><div class="v" style="color:${tone(s.avg, s.cls)}">${f1(s.avg)}</div><div class="l">average /20 · class ${f1(s.cls)}</div></div><div class="st"><div class="v">${s.hw}</div><div class="l">homework to do</div></div><div class="st"><div class="v" style="color:${s.just ? 'var(--bad)' : 'var(--ok)'}">${s.just}</div><div class="l">to justify</div></div></div>
+      <div class="nx"><span class="k">NEXT UP</span>${nextFor(k).map(x => esc(T(x))).join('<br>') || 'Nothing planned'}</div>
+      <button class="open" data-go="${k}">Open ${k} →</button></div>`;
+  });
+  h += `</div><h2>🏫 School calendar <small>exams &amp; holidays</small></h2><div class="cal">` + D.agenda.filter(a => a.end >= today).map(a => { const d = U(a.start); return `<div class="ci ${KC[a.who]}"><div class="pg"><div class="m">${MO[d.getUTCMonth()]}</div><div class="d">${d.getUTCDate()}</div></div><div>${exam(a) ? '📝' : a.start !== a.end ? '🏖️' : '📌'} ${esc(a.title)}<small>${a.who === 'Both' ? 'Both boys' : esc(a.who)}${a.start !== a.end ? ' · until ' + fmt(a.end) : ''}${a.time ? ' · ' + esc(T(a.time)) : ''}</small></div></div>`; }).join('') + '</div>';
+  return h;
+}
+
+function kidView(k) {
+  const hw = D.homework.filter(x => x.kid === k && x.due >= today).sort((a, b) => a.due.localeCompare(b.due));
+  let h = `<div class="${KC[k]}"><div class="grid2" style="margin-top:30px"><div><h2 style="margin-top:0">📚 Homework &amp; tests <small>from Pronote</small></h2>` + (hw.length ? hw.map(x => {
+    const [i, n, c] = sj(x.subject), d = days(x.due);
+    return `<div class="card stripe" style="--sc:${c}"><div class="top"><div class="ico" style="--sc:${c}">${i}</div><div class="nm">${esc(n)}</div><span class="due${d <= 1 ? ' hot' : d <= 3 ? ' soon' : ''}">${esc(rel(x.due))}</span></div>${x.test ? '<span class="test">⚠ Test</span>' : ''}<p class="txt" dir="${ar(x.text) ? 'rtl' : 'auto'}">${esc(x.text)}</p>${(x.files || []).map(f => `<a class="file" href="https://e020000a.index-education.net/pronote/mobile.parent.html" target="_blank" rel="noopener"><span>${/\.mp3$/i.test(f) ? '🎧' : '📎'}</span><span>${esc(f)}</span><span>↗</span></a>`).join('')}</div>`;
+  }).join('') : '<div class="card empty">No homework due 🎉</div>') + '</div><div>';
+  const g = D.grades.filter(x => x.kid === k).slice(0, 8);
+  h += `<h2 style="margin-top:0">📝 Latest marks <small>vs class</small></h2>` + g.map(x => { const [i, n, c] = sj(x.subject); return `<div class="row"><div class="ico" style="--sc:${c}">${i}</div><div class="tx" dir="auto">${esc(n)}${x.title ? ' · ' + esc(x.title) : ''}<small>${fmt(x.date)}${x.classAvg != null ? ' · class ' + f1(x.classAvg) + '/' + x.outOf : ''}</small></div><span class="score" style="--t:${tone(x.score20, x.classAvg20)}">${x.score == null ? esc(x.status) : f1(x.score) + '/' + x.outOf}</span></div>`; }).join('') + '</div></div>';
+  const bys = {}; D.grades.filter(x => x.kid === k && x.score20 != null).forEach(x => (bys[x.subject] ||= []).push(x));
+  const subs = Object.entries(bys).map(([s, v]) => ({ s, a: r1(mean(v.map(x => x.score20))), c: r1(mean(v.filter(x => x.classAvg20 != null).map(x => x.classAvg20))), n: v.length })).sort((x, y) => (x.a - x.c) - (y.a - y.c));
+  h += `<h2>📊 Subjects <small>average /20 · white line = class</small></h2><div class="subs">` + subs.map(x => { const [i, n, c] = sj(x.s), t = tone(x.a, x.c); return `<div class="sub2" style="--t:${t}"><div class="top"><div class="ico" style="--sc:${c}">${i}</div><div class="nm" style="font-size:14px">${esc(n)}</div><b>${f1(x.a)}<small> /20</small></b></div><div class="bar"><i style="width:${Math.min(100, x.a * 5)}%"></i><u style="left:calc(${Math.min(100, x.c * 5)}% - 1px)"></u></div><small style="color:var(--mute);font-size:12.5px">Class ${f1(x.c)} · ${x.n} mark${x.n > 1 ? 's' : ''}</small></div>`; }).join('') + '</div>';
+  const tt = D.timetable.filter(x => x.kid === k), hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  h += `<div class="grid2"><div><h2>🕗 School day <small>${tt.length ? fmt(tt[0].date) : ''}</small></h2>` + tt.map(r => { const [i, n, c] = sj(r.subject); return `<div class="slot${r.status ? ' off' : ''}"><div class="t">${T(r.start)}<br>${T(r.end)}</div><div class="ico" style="--sc:${c}">${i}</div><div><b>${esc(n)}</b>${r.teacher ? `<small>${esc([r.teacher, r.room].filter(Boolean).join(' · '))}</small>` : ''}${r.status ? `<span class="w">⚠ ${r.status === 'Prof absent' ? 'Teacher absent' : r.status === 'Cours annulé' ? 'Class cancelled' : esc(r.status)}</span>` : ''}</div></div>`; }).join('');
+  const fb = D.football.filter(f => f.kid === k);
+  h += `</div><div><h2>⚽ Football <small>weekly</small></h2><div class="fw">${['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${fb.some(f => f.dayNum === i) ? ' on' : ''}">${l}</div>`).join('')}</div>` + fb.map(f => `<div class="row"><div class="ico" style="--sc:var(--k)">⚽</div><div class="tx"><b>${DN[f.dayNum]} · ${esc(T(f.gather ? 'be there ' + f.gather + ', starts ' + f.start : f.start + (f.end ? ' – ' + f.end : '')))}</b><small>📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}</small></div></div>`).join('');
+  const cn = D.carnet.filter(c => c.kid === k);
+  h += `<h2>🗂️ Attendance &amp; behaviour</h2>` + (cn.length ? cn.map(c => `<div class="row"><span class="dot" style="--t:${c.action ? 'var(--bad)' : /justifi/.test(c.type) ? 'var(--ok)' : 'var(--warn)'}"></span><div class="tx">${esc(c.type)}${c.detail ? ' · ' + esc(T(c.detail.replace(/(\d{1,2})h(\d{2})/g, '$1:$2'))) : ''}</div><small>${fmt(c.date)}</small></div>`).join('') : '<div class="card empty">Nothing recorded 👍</div>');
+  const rs = D.resources.filter(r => r.kid === k);
+  h += `<h2>📂 Teachers' material</h2>` + (rs.length ? rs.map(r => { const [i, n, c] = sj(r.subject), ok = r.url && /^https?:\/\//.test(r.url); return `<a class="row" href="${esc(ok ? r.url : 'https://e020000a.index-education.net/pronote/mobile.parent.html')}" target="_blank" rel="noopener"><div class="ico" style="--sc:${c}">${i}</div><div class="tx">${esc(r.name)}<small>${esc(n)} · ${fmt(r.date)}${ok ? '' : ' · in Pronote'}</small></div><span style="color:var(--k);font-weight:700">↗</span></a>`; }).join('') : '<div class="card empty">Nothing new</div>');
+  return h + '</div></div></div>';
+}
+
+function render(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === tab)));
+  $('view').innerHTML = tab === 'family' ? familyView() : kidView(tab);
+  $('view').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { render(b.dataset.go); scrollTo(0, 0); }));
+  try { localStorage.setItem('family-app-tab', tab); } catch (_) {}
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => render(t.dataset.tab)));
+function show() {
+  $('lock').hidden = true; $('app').hidden = false;
+  $('today').textContent = `${DN[now.getDay()]} ${now.getDate()} ${MO[now.getMonth()]} · ${now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening'}`;
+  $('upd').textContent = 'Pronote data as of ' + D.updated;
+  let t = 'family'; try { t = localStorage.getItem('family-app-tab') || 'family'; } catch (_) {}
+  render(['family', 'Rasheed', 'Soleiman'].includes(t) ? t : 'family');
+}
+tryStored().then(ok => ok ? show() : $('pw').focus());
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
