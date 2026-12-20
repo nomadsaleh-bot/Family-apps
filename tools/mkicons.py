@@ -43,7 +43,8 @@ def maskable(kid, accent, letter, size=512):
 maskable("rasheed", (137, 207, 240), "R")
 maskable("soleiman", (255, 0, 0), "S")
 
-def letter_only(name="family", accent=(47, 134, 214), letter="N"):
+def letter_only(name="family", accent=(47, 134, 214), letter="N", prefix="nomad"):
+    # File names carry a new prefix whenever the icon changes, so browsers cannot reuse a cached old icon.
     """Parent app icon: one big glowing accent letter on black (no football)."""
     def draw(sz, frac, blur):
         im = Image.new("RGB", (sz, sz), (0, 0, 0))
@@ -57,7 +58,7 @@ def letter_only(name="family", accent=(47, 134, 214), letter="N"):
         im.paste(Image.new("RGB", (sz, sz), accent), (0, 0), m)
         return im
     out = os.path.join(ROOT, name); os.makedirs(out, exist_ok=True)
-    im = draw(1024, .66, .03); im.save(os.path.join(out, "icon-1024.png"))
-    for s in (512, 192, 180): im.resize((s, s), Image.LANCZOS).save(os.path.join(out, f"icon-{s}.png"))
-    mk = draw(512, .44, .025); mk.save(os.path.join(out, "icon-maskable-512.png")); mk.resize((192, 192), Image.LANCZOS).save(os.path.join(out, "icon-maskable-192.png"))
+    im = draw(1024, .66, .03); im.save(os.path.join(out, f"{prefix}-1024.png"))
+    for s in (512, 192, 180): im.resize((s, s), Image.LANCZOS).save(os.path.join(out, f"{prefix}-{s}.png"))
+    mk = draw(512, .44, .025); mk.save(os.path.join(out, f"{prefix}-maskable-512.png")); mk.resize((192, 192), Image.LANCZOS).save(os.path.join(out, f"{prefix}-maskable-192.png"))
 letter_only()
