@@ -74,6 +74,12 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .pg .m{background:var(--a);color:var(--on);font-size:11px;font-weight:700;padding:3px 0;text-transform:uppercase}.pg .d{font:400 24px Anton,Impact,sans-serif;padding:3px 0 5px}
 .cal small{display:block;color:var(--mute);font-size:13px}
 .empty{color:var(--mute);text-align:center;padding:18px}
+.calbtns{display:grid;gap:8px}
+.cbtn{display:flex;align-items:center;gap:12px;text-decoration:none;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);min-height:58px}
+.cbtn.main{background:var(--a);color:var(--on);border-color:var(--a);box-shadow:0 8px 24px color-mix(in srgb,var(--a) 35%,transparent)}
+.cbtn b{display:block}.cbtn small{display:block;font-size:13px;opacity:.75}
+.pill{margin-top:10px;border-radius:16px;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--a) 60%,transparent);font-size:14px;color:#dcdce2}
+.pill b{color:var(--a)}
 footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 @media(prefers-reduced-motion:no-preference){.res,.file,.pro,nav a{transition:transform .12s,background .15s}.res:active,.file:active,.pro:active{transform:scale(.97)}}
 </style>
@@ -86,7 +92,7 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
   <div class="next"><div class="k">NEXT UP</div><div id="next"><p>Loading…</p></div></div>
   <a class="pro" href="https://e020000a.index-education.net/pronote/mobile.eleve.html" target="_blank" rel="noopener">🎓 Open my Pronote ↗</a>
 </div></header>
-<nav aria-label="Sections"><a href="#homework">📚 Homework</a><a href="#school">🕗 School day</a><a href="#material">📂 Material</a><a href="#football">⚽ Football</a><a href="#calendar">🗓️ Calendar</a></nav>
+<nav aria-label="Sections"><a href="#homework">📚 Homework</a><a href="#school">🕗 School day</a><a href="#material">📂 Material</a><a href="#football">⚽ Football</a><a href="#mycal">📅 My calendar</a><a href="#calendar">🗓️ Calendar</a></nav>
 <main class="wrap">
   <h2 id="homework">📚 Homework &amp; tests <small>from Pronote</small></h2>
   <div id="hw"></div>
@@ -97,6 +103,12 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
   <h2 id="football">⚽ Football <small>weekly training</small></h2>
   <div class="week" id="fweek"></div>
   <div id="fb"></div>
+  <h2 id="mycal">📅 My calendar <small>you + Dad see it</small></h2>
+  <div class="calbtns">
+    <a class="cbtn main" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener"><span style="font-size:24px">📅</span><span><b>Open my calendar</b><small>Add your own plans in "Soleiman's Life"</small></span></a>
+    <a class="cbtn" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fnomadsaleh-bot.github.io%2FFamily-apps%2Fsoleiman%2Fcalendar.ics" target="_blank" rel="noopener"><span style="font-size:24px">🔄</span><span><b>Add school &amp; football</b><small>Updates by itself: homework, tests, training</small></span></a>
+  </div>
+  <div class="pill">💊 <b>Medicine tip:</b> start an event's name with 💊 (like "💊 Vitamin D") and your phone rings a real alarm at that time.</div>
   <h2 id="calendar">🗓️ School calendar <small>exams &amp; holidays</small></h2>
   <div id="cal"></div>
   <footer>School info from Pronote, updated Sun 20 Dec 2026, 2 PM. Files open in Pronote: log in with your own account.</footer>
