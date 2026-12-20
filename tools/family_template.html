@@ -116,6 +116,41 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 @media(max-width:760px){.week{grid-template-columns:1fr}.day{min-height:0;display:grid;grid-template-columns:78px 1fr;column-gap:10px}.day .dn,.day .dd{grid-column:1}.day>.chip,.day>.empty{grid-column:2}.day>.chip:first-of-type{grid-row:1}}
 @media(min-width:761px){nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin:18px 0 0;padding:0}}
+/* year calendar */
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.ly{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:6px 12px 6px 9px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;color:var(--mute)}
+.ly .sw{width:14px;height:14px;border-radius:5px;background:var(--t);opacity:.35;flex:none}
+.ly .n{font-size:12px;font-weight:700;color:var(--mute)}
+.ly[aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--t) 60%,transparent);background:color-mix(in srgb,var(--t) 12%,var(--s1))}
+.ly[aria-pressed=true] .sw{opacity:1;box-shadow:0 0 10px color-mix(in srgb,var(--t) 60%,transparent)}
+.ly:focus-visible,.cd:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.yr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.yr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.yr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mo{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:10px 8px 8px}
+.mo h3{margin:0 4px 6px;font:400 20px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:baseline}
+.mo h3 small{font:600 11px "Space Grotesk",sans-serif;color:var(--a)}
+.mo.now h3{color:var(--a)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.wh{font-size:10px;color:#55555e;text-align:center;font-weight:700;padding-bottom:2px}
+.cd{position:relative;height:34px;border:0;border-radius:7px;background:transparent;font-size:12px;line-height:1;font-weight:600;color:#d6d6dc;cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding:6px 0 0;font-variant-numeric:tabular-nums}
+@media(min-width:620px){.cd{height:38px;font-size:13px;padding-top:7px}}
+.cd.we{color:#5a5a64}
+.cd.past{opacity:.38}
+.cd.off{background:color-mix(in srgb,var(--a) 70%,#000);color:#fff}
+.cd.eg{box-shadow:inset 0 -3px 0 var(--warn)}
+.cd.off.eg{box-shadow:inset 0 -3px 0 var(--warn)}
+.cd.today{outline:2px solid #fff;outline-offset:-2px}
+.cd.sel{background:#fff;color:#000}
+.cd .ds{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:2px}
+.cd .ds i{width:5px;height:5px;border-radius:50%;background:var(--t)}
+.cd .ds i.x{width:5px;height:5px;box-shadow:0 0 0 1px #000,0 0 0 2px var(--t)}
+.dp{position:sticky;bottom:10px;z-index:4;margin-top:14px;max-height:38vh;overflow:auto;background:rgba(12,12,14,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.dp b.h{font:400 19px/1 Anton,Impact,sans-serif;text-transform:uppercase;display:block;margin-bottom:8px}
+.dp .it{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:14px;border-top:1px solid var(--line)}
+.dp .it:first-of-type{border-top:0}
+.brk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.yrsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -142,6 +177,7 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
     <button class="tab k-b" role="tab" data-tab="family" aria-selected="true"><span class="av">🏠</span>Family</button>
     <button class="tab k-r" role="tab" data-tab="Rasheed" aria-selected="false"><span class="av">R</span>Rasheed</button>
     <button class="tab k-s" role="tab" data-tab="Soleiman" aria-selected="false"><span class="av">S</span>Soleiman</button>
+    <button class="tab k-b" role="tab" data-tab="cal" aria-selected="false"><span class="av">📅</span>Calendar</button>
   </nav>
   <main id="view"></main>
   <footer>Pronote data, encrypted on this page. Only your password opens it.</footer>
@@ -269,9 +305,76 @@ function kidView(k) {
   return h + '</div></div></div>';
 }
 
+// ---------- year calendar ----------
+// Egypt national holidays (officeholidays.com, Dec 2026). Islamic dates depend on the moon; the school may move a day off.
+const PH = [['2026-10-06','Armed Forces Day'],['2027-01-07','Coptic Christmas'],['2027-01-25','Revolution Day (25 Jan) & Police Day'],
+  ['2027-03-09','Eid al-Fitr ≈'],['2027-03-10','Eid al-Fitr ≈'],['2027-03-11','Eid al-Fitr ≈'],['2027-04-25','Sinai Liberation Day'],
+  ['2027-05-01','Labour Day'],['2027-05-02','Coptic Easter'],['2027-05-03','Sham El Nessim'],['2027-05-15','Arafat Day ≈'],
+  ['2027-05-16','Eid al-Adha ≈'],['2027-05-17','Eid al-Adha ≈'],['2027-05-18','Eid al-Adha ≈'],['2027-06-06','Islamic New Year ≈'],
+  ['2027-06-30','Revolution Day (30 June)'],['2027-07-23','Revolution Day (23 July)'],['2027-08-14','Prophet\u2019s Birthday ≈']];
+const LAYERS = [['off','🏖️ Days off','var(--a)',true],['eg','🇪🇬 Egypt','var(--warn)',true],['Rasheed','Rasheed','var(--r)',true],
+  ['Soleiman','Soleiman','var(--s)',true],['fb','⚽ Football','var(--ok)',false]];
+let LON = {}; try { LON = JSON.parse(localStorage.getItem('nomad-layers') || '{}'); } catch (_) {}
+const lon = id => id in LON ? LON[id] : LAYERS.find(l => l[0] === id)[3];
+let SEL = null;
+const Y0 = '2026-09-01', Y1 = '2027-08-31';
+function calEvents() {
+  const E = {}, put = (d, e) => { if (d >= Y0 && d <= Y1) (E[d] ||= []).push(e); };
+  const span = (a, b, f) => { for (let d = a; d <= b; d = add(d, 1)) f(d); };
+  D.agenda.forEach(a => {
+    const isOff = !exam(a) && (a.start !== a.end || /off|férié|vacances|congé/i.test(a.title));
+    if (isOff) span(a.start, a.end, d => put(d, { l: 'off', t: '🏖️ ' + a.title, who: a.who }));
+    else span(a.start, a.end, d => (a.who === 'Both' ? ['Rasheed', 'Soleiman'] : [a.who]).forEach(k => put(d, { l: k, x: exam(a), t: '📝 ' + a.title + (a.time ? ' · ' + a.time : '') })));
+  });
+  PH.forEach(([d, n]) => put(d, { l: 'eg', t: '🇪🇬 ' + n }));
+  D.homework.forEach(h => put(h.due, { l: h.kid, x: h.test, t: `${sj(h.subject)[0]} ${sj(h.subject)[1]} ${h.test ? 'test' : 'homework due'}` }));
+  for (let d = Y0; d <= Y1; d = add(d, 1)) D.football.filter(f => f.dayNum === U(d).getUTCDay()).forEach(f => put(d, { l: 'fb', who: f.kid, t: `⚽ ${f.kid} · ${f.gather ? 'be there ' + f.gather : f.start} · ${f.place}` }));
+  return E;
+}
+function calView() {
+  const E = calEvents(), on = id => lon(id);
+  const cnt = id => Object.values(E).filter(v => v.some(e => e.l === id)).length;
+  SEL ||= today >= Y0 && today <= Y1 ? today : Y0;
+  const offDays = Object.entries(E).filter(([d, v]) => d >= today && v.some(e => e.l === 'off' || e.l === 'eg') && ![5, 6].includes(U(d).getUTCDay())).map(([d]) => d).sort();
+  const nextOff = offDays[0];
+  let h = `<h2 style="margin-top:30px">📅 School year 2026–27 <small>tap a day</small></h2>`;
+  h += `<div class="yrsum"><div class="st"><div class="v" style="color:var(--a)">${nextOff ? days(nextOff) : '—'}</div><div class="l">days to the next day off${nextOff ? ' · ' + fmt(nextOff) : ''}</div></div>
+    <div class="st"><div class="v">${offDays.length}</div><div class="l">weekdays off left (known so far)</div></div>
+    <div class="st"><div class="v" style="color:var(--bad)">${Object.entries(E).filter(([d, v]) => d >= today && v.some(e => e.x)).length}</div><div class="l">exam &amp; test days ahead</div></div></div>`;
+  h += `<div class="layers" role="group" aria-label="Layers">` + LAYERS.map(([id, n, c]) => `<button class="ly" type="button" data-layer="${id}" aria-pressed="${on(id)}" style="--t:${c}"><span class="sw"></span>${n}${id === 'fb' ? '' : `<span class="n">${cnt(id)}</span>`}</button>`).join('') + `</div><div class="yr">`;
+  const ym = today.slice(0, 7);
+  for (let m = 0; m < 12; m++) {
+    const first = U(Y0); first.setUTCMonth(first.getUTCMonth() + m);
+    const y = first.getUTCFullYear(), mo = first.getUTCMonth(), key = `${y}-${pad(mo + 1)}`, nd = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    let offN = 0, cells = '';
+    for (let i = 0; i < first.getUTCDay(); i++) cells += '<span></span>';
+    for (let dd = 1; dd <= nd; dd++) {
+      const d = `${key}-${pad(dd)}`, ev = (E[d] || []).filter(e => on(e.l)), dw = U(d).getUTCDay();
+      const off = ev.some(e => e.l === 'off'), eg = ev.some(e => e.l === 'eg');
+      if ((off || eg) && dw !== 5 && dw !== 6) offN++;
+      const dots = ['Rasheed', 'Soleiman', 'fb'].filter(l => ev.some(e => e.l === l)).map(l => `<i class="${ev.some(e => e.l === l && e.x) ? 'x' : ''}" style="--t:${LAYERS.find(x => x[0] === l)[2]}"></i>`).join('');
+      const cls = ['cd', dw === 5 || dw === 6 ? 'we' : '', d < today ? 'past' : '', off ? 'off' : '', eg ? 'eg' : '', d === today ? 'today' : '', d === SEL ? 'sel' : ''].filter(Boolean).join(' ');
+      cells += `<button type="button" class="${cls}" data-day="${d}" aria-label="${fmt(d)}${ev.length ? ', ' + ev.length + ' items' : ''}">${dd}${dots ? `<span class="ds">${dots}</span>` : ''}</button>`;
+    }
+    h += `<div class="mo${key === ym ? ' now' : ''}"><h3>${MO[mo]} ${String(y).slice(2)}${offN ? `<small>${offN} off</small>` : ''}</h3><div class="wk">${['S','M','T','W','T','F','S'].map(l => `<span class="wh">${l}</span>`).join('')}${cells}</div></div>`;
+  }
+  h += `</div>`;
+  const sel = (E[SEL] || []).filter(e => on(e.l));
+  h += `<div class="dp" aria-live="polite"><b class="h">${SEL === today ? 'Today · ' : ''}${fmt(SEL)} ${U(SEL).getUTCFullYear()}</b>` + (sel.length ? sel.map(e => `<div class="it"><span class="dot" style="--t:${LAYERS.find(x => x[0] === e.l)[2]}"></span><span dir="auto">${esc(T(e.t))}${e.who && e.l === 'off' && e.who !== 'Both' ? ' · ' + e.who : ''}</span></div>`).join('') : `<div class="it" style="color:var(--mute)">${[5, 6].includes(U(SEL).getUTCDay()) ? 'Weekend' : 'Normal school day'} · nothing on the layers you picked</div>`) + `</div>`;
+  const brk = D.agenda.filter(a => a.start !== a.end && !exam(a) && a.end >= today);
+  h += `<h2>🏖️ Coming breaks</h2><div class="brk">` + brk.map(a => { const n = Math.round((U(a.end) - U(a.start)) / 864e5) + 1; return `<div class="ci k-b"><div class="pg"><div class="m">${MO[U(a.start).getUTCMonth()]}</div><div class="d">${U(a.start).getUTCDate()}</div></div><div><b>${esc(a.title)}</b><small>${fmt(a.start)} → ${fmt(a.end)} · ${n} days</small></div></div>`; }).join('') + `</div>`;
+  h += `<p style="color:var(--mute);font-size:13px;margin-top:14px">School days off, exams and homework come from Pronote, which only lists them from now on. Egypt holidays are the national dates: ≈ means it depends on the moon, and the school can move a day off (for example Police Day off on 28 Jan).</p>`;
+  return h;
+}
+$('view').addEventListener('click', e => {
+  const l = e.target.closest('[data-layer]'), d = e.target.closest('[data-day]');
+  if (l) { LON[l.dataset.layer] = !lon(l.dataset.layer); try { localStorage.setItem('nomad-layers', JSON.stringify(LON)); } catch (_) {} render('cal'); }
+  else if (d) { SEL = d.dataset.day; render('cal'); }
+});
+
 function render(tab) {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === tab)));
-  $('view').innerHTML = tab === 'family' ? familyView() : kidView(tab);
+  $('view').innerHTML = tab === 'family' ? familyView() : tab === 'cal' ? calView() : kidView(tab);
   $('view').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { render(b.dataset.go); scrollTo(0, 0); }));
   try { localStorage.setItem('family-app-tab', tab); } catch (_) {}
 }
@@ -281,7 +384,7 @@ function show() {
   $('today').textContent = `${DN[now.getDay()]} ${now.getDate()} ${MO[now.getMonth()]} · ${now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening'}`;
   $('upd').textContent = 'Pronote data as of ' + D.updated;
   let t = 'family'; try { t = localStorage.getItem('family-app-tab') || 'family'; } catch (_) {}
-  render(['family', 'Rasheed', 'Soleiman'].includes(t) ? t : 'family');
+  render(['family', 'Rasheed', 'Soleiman', 'cal'].includes(t) ? t : 'family');
 }
 tryStored().then(ok => ok ? show() : $('pw').focus());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=2').catch(() => {});
