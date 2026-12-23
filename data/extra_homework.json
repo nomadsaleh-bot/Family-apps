@@ -1,0 +1,49 @@
+[
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "HISTOIRE-GEOGRAPHIE",
+  "text": "Présentation du projet de géographie le dimanche 10 janvier, dès la rentrée (en groupe, notée sur 15). PowerPoint sur clé USB, grand panneau ou maquette. Ne pas lire sur papier.",
+  "files": [],
+  "done": false,
+  "test": true,
+  "note": "From a teacher message or lesson content, added by hand on 23 Dec"
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "MATHEMATIQUES",
+  "text": "(No hand-in date given yet) Devoir noté à faire seul pendant les vacances, sans calculatrice, avec toutes les étapes.",
+  "files": [
+   "Devoir noté sommative pdf.pdf"
+  ],
+  "done": false,
+  "test": false,
+  "note": "From a teacher message or lesson content, added by hand on 23 Dec"
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "DOCUMENTATION",
+  "text": "(No hand-in date given yet) Terminer la lecture du roman Le Royaume de Kensuké pendant les vacances. Évaluation après les vacances, date à confirmer.",
+  "files": [
+   "kensuké pronote.docx"
+  ],
+  "done": false,
+  "test": true,
+  "note": "From a teacher message or lesson content, added by hand on 23 Dec"
+ },
+ {
+  "kid": "Soleiman",
+  "due": "2027-01-10",
+  "subject": "MATHEMATIQUES",
+  "text": "Devoir de vacances : Sujet 1 obligatoire, Sujet 2 bonus. (due back at school)",
+  "files": [
+   "Devoir vacances 3e Noel 2026 Sujet 1 (Obligatoire).pdf",
+   "Devoir vacances 3e Noel 2026 Sujet 2 (Bonus).pdf"
+  ],
+  "done": false,
+  "test": false,
+  "note": "From a teacher message or lesson content, added by hand on 23 Dec"
+ }
+]

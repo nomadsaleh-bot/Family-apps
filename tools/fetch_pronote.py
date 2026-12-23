@@ -5,7 +5,7 @@ Usage: PRONOTE_USER=... PRONOTE_PASS=... [PRONOTE_PIN=...] python3 tools/fetch_p
 Writes:
   <private-dir>/{grades,homework,timetable,carnet,resources}.json  (full data, never committed)
   data/{homework,timetable,resources}.json                           (kid-safe, used by the boys' apps)
-agenda.json and football.json are kept as they are (school calendar and club schedule are not in Pronote's API).
+data/extra_homework.json (tasks from teachers' messages) is merged in; agenda.json and football.json are kept as they are (school calendar and club schedule are not in Pronote's API).
 
 Logs print counts only: the repository is public, so its Actions logs are public too.
 """
@@ -17,6 +17,12 @@ URL = os.environ.get("PRONOTE_URL", "https://e020000a.index-education.net/pronot
 KIDS = {"rasheed": "Rasheed", "soleiman": "Soleiman"}
 TEST_WORDS = re.compile(r"\b(évaluation|evaluation|contrôle|controle|interro|test|quiz|ds|devoir surveillé|examen|épreuve)\b", re.I)
 CAIRO = dt.timezone(dt.timedelta(hours=2))
+
+
+def is_test(text):
+    # "CW:" lines are classwork already done in class (e.g. "CW: Quiz 2"), not an upcoming test.
+    lines = [l for l in (text or "").splitlines() if not re.match(r"\s*CW\b", l, re.I)]
+    return bool(TEST_WORDS.search("\n".join(lines)))
 
 
 def num(s):
@@ -67,29 +73,28 @@ def main(priv):
 
         # Homework: from a week ago to the end of the school year (holiday homework included).
         for h in c.homework(today - dt.timedelta(days=7)):
-            files = [f.name for f in h.files]
+            files = [f.name or f.url for f in h.files]
             out["homework"].append({"kid": kid, "due": h.date.isoformat(), "subject": (h.subject.name or "").upper(),
                                     "text": h.description.strip(), "files": files, "done": bool(h.done),
-                                    "test": bool(TEST_WORDS.search(h.description or ""))})
+                                    "test": is_test(h.description)})
             for f in h.files:
                 if getattr(f, "type", 1) == 0 and f.url.startswith("http") and (kid, f.url) not in seen_res:
                     seen_res.add((kid, f.url))
                     out["resources"].append({"kid": kid, "date": h.date.isoformat(), "subject": (h.subject.name or "").upper(), "name": f.name, "url": f.url})
 
-        # Timetable: the next school day that has lessons (today included), up to 3 weeks ahead (covers holidays).
-        for i in range(0, 22):
-            d = today + dt.timedelta(days=i)
-            ls = [l for l in c.lessons(d) if l.subject]
-            if ls:
-                for l in sorted(ls, key=lambda x: x.start):
-                    out["timetable"].append({"kid": kid, "start": hm(l.start), "end": hm(l.end), "subject": (l.subject.name or "").upper(),
-                                             "teacher": l.teacher_name, "room": l.classroom,
-                                             "status": l.status or ("Cours annulé" if l.canceled else None), "date": d.isoformat()})
-                break
+        # Timetable: the next school day that has lessons (today included), up to 4 weeks ahead (covers holidays).
+        # One range call: pronotepy numbers weeks from Monday, so a single-day call misses Sunday lessons.
+        ahead = [l for l in c.lessons(today, today + dt.timedelta(days=28)) if l.subject and l.start.date() >= today]
+        if ahead:
+            first = min(l.start.date() for l in ahead)
+            for l in sorted((l for l in ahead if l.start.date() == first), key=lambda x: x.start):
+                out["timetable"].append({"kid": kid, "start": hm(l.start), "end": hm(l.end), "subject": (l.subject.name or "").upper(),
+                                         "teacher": l.teacher_name, "room": l.classroom,
+                                         "status": l.status or ("Cours annulé" if l.canceled else None), "date": first.isoformat()})
 
         # Teachers' material: links in lesson content over the last 2 weeks.
         try:
-            for l in c.lessons(today - dt.timedelta(days=14), today):
+            for l in c.lessons(today - dt.timedelta(days=14), today + dt.timedelta(days=1)):
                 ct = l.content
                 if not ct or not l.subject:
                     continue
@@ -141,6 +146,18 @@ def main(priv):
 
     if not out["timetable"] and not out["homework"] and not out["grades"]:
         sys.exit("Pronote returned no data for either boy; keeping the previous version.")
+
+    # Hand-added items (from teachers' messages or lesson contents, which the homework list doesn't hold) stay until a week after they're due.
+    ex_path = os.path.join(ROOT, "data", "extra_homework.json")
+    if os.path.exists(ex_path):
+        for x in json.load(open(ex_path)):
+            if x["due"] >= (today - dt.timedelta(days=7)).isoformat() and not any(h["kid"] == x["kid"] and h["subject"] == x["subject"] and h["due"] == x["due"] for h in out["homework"]):
+                out["homework"].append({k: v for k, v in x.items() if k != "note"})
+    # Teachers' material: keep earlier entries (file links can't be re-read) for 60 days.
+    old = json.load(open(os.path.join(ROOT, "data", "resources.json")))
+    have = {(r["kid"], r["name"]) for r in out["resources"]}
+    out["resources"] += [r for r in old if (r["kid"], r["name"]) not in have and r["date"] >= (today - dt.timedelta(days=60)).isoformat()]
+    out["resources"].sort(key=lambda r: r["date"], reverse=True)
 
     out["grades"].sort(key=lambda g: g["date"], reverse=True)
     out["carnet"].sort(key=lambda g: g["date"], reverse=True)
