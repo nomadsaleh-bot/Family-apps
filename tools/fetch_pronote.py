@@ -165,7 +165,7 @@ def main(priv):
     os.makedirs(priv, exist_ok=True)
     for k, v in out.items():
         json.dump(v, open(os.path.join(priv, k + ".json"), "w"), ensure_ascii=False, indent=1)
-    for k in ["agenda", "football"]:
+    for k in ["agenda", "football", "football_changes"]:
         json.dump(json.load(open(os.path.join(ROOT, "data", k + ".json"))), open(os.path.join(priv, k + ".json"), "w"), ensure_ascii=False, indent=1)
     for k in ["homework", "timetable", "resources"]:  # kid-safe files for the boys' apps
         json.dump(out[k], open(os.path.join(ROOT, "data", k + ".json"), "w"), ensure_ascii=False, indent=1)

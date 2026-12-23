@@ -56,5 +56,5 @@ jobs:
           git add data rasheed soleiman family
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -q -m "Pronote refresh $(TZ=Africa/Cairo date '+%a %-d %b %-I:%M %p')"
-          git push
+          git pull --rebase -X theirs -q origin main && git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages will pick up the push on its own"

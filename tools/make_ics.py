@@ -1,7 +1,7 @@
 """Build calendar.ics per boy (school + football), served by GitHub Pages for calendar subscriptions."""
 import json, os, hashlib, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"))) for k in ["homework", "agenda", "football"]}
+D = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"))) for k in ["homework", "agenda", "football", "football_changes"]}
 SUBJ = {"MATHEMATIQUES": "Maths", "FRANCAIS": "Français", "ANGLAIS": "English", "ESPAGNOL": "Espagnol", "HISTOIRE-GEOGRAPHIE": "Histoire-Géo",
         "PHYSIQUE-CHIMIE": "Physique-Chimie", "SVT": "SVT", "TECHNOLOGIE": "Technologie", "EPS": "Sport", "ARTS PLASTIQUES": "Arts plastiques",
         "EDUCATION MUSICALE": "Musique", "ARABE PN": "Arabe", "RELIGION PN": "Religion", "MATIERE SOCIALE PN": "Études sociales"}
@@ -30,8 +30,18 @@ def build(kid, today):
         body = [f"DTSTART;TZID=Africa/Cairo:{first:%Y%m%d}T{hm(start)}"]
         body.append(f"DTEND;TZID=Africa/Cairo:{first:%Y%m%d}T{hm(f['end'])}" if f["end"] else "DURATION:PT1H45M")
         desc = (f"Be there {t12(f['gather'])}, training starts {t12(f['start'])}" if f["gather"] else f"Training {t12(f['start'])}") + (f" until {t12(f['end'])}" if f["end"] else "") + (f". Kit: {f['kit']}" if f["kit"] else "") + (f". {f['note']}" if f["note"] else "")
+        # One-date changes from the club replace the usual session that day.
+        for c in [x for x in D["football_changes"] if x["kid"] == kid and dt.date.fromisoformat(x["date"]).isoweekday() % 7 == f["dayNum"]]:
+            body.append(f"EXDATE;TZID=Africa/Cairo:{d8(c['date'])}T{hm(start)}")
         body += [f"RRULE:FREQ=WEEKLY;BYDAY={DAYS[f['dayNum']]}", f"SUMMARY:{esc('⚽ Football · ' + f['place'])}", f"LOCATION:{esc(f['place'])}", f"DESCRIPTION:{esc(desc)}"]
         ev(L, uid=uid(kid, "fb", f["dayNum"]), body=body)
+    for c in [x for x in D["football_changes"] if x["kid"] == kid]:
+        st = c["gather"] or c["start"]
+        body = [f"DTSTART;TZID=Africa/Cairo:{d8(c['date'])}T{hm(st)}"]
+        body.append(f"DTEND;TZID=Africa/Cairo:{d8(c['date'])}T{hm(c['end'])}" if c["end"] else "DURATION:PT2H")
+        desc = (f"Be there {t12(c['gather'])}, training starts {t12(c['start'])}" if c["gather"] else f"Training {t12(c['start'])}") + (f" until {t12(c['end'])}" if c["end"] else "") + (f". {c['note']}" if c.get("note") else "")
+        body += [f"SUMMARY:{esc('⚽ Football (changed) · ' + c['place'])}", f"LOCATION:{esc(c['place'])}", f"DESCRIPTION:{esc(desc)}"]
+        ev(L, uid=uid(kid, "fbx", c["date"]), body=body)
     for h in [x for x in D["homework"] if x["kid"] == kid]:
         n = SUBJ.get(h["subject"], h["subject"]); due = dt.date.fromisoformat(h["due"])
         title = f"📝 {n} test" if h["test"] else f"📚 {n} homework due"

@@ -2,7 +2,7 @@ import json, html
 
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"))) for k in ["homework", "timetable", "agenda", "football", "resources"]}
+D = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"))) for k in ["homework", "timetable", "agenda", "football", "resources", "football_changes"]}
 
 KIDS = {
     "Rasheed": dict(color="#89cff0", deep="#1d4e6b", on="#04121b", cls="6B", lvl="6ème", ini="R"),
@@ -170,11 +170,17 @@ $('res').innerHTML = DATA.resources.length ? DATA.resources.map(r => {
 // football
 const fbs = DATA.football.slice().sort((a, b) => ((a.dayNum - now.getDay() + 7) % 7) - ((b.dayNum - now.getDay() + 7) % 7));
 $('fweek').innerHTML = ['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${DATA.football.some(f => f.dayNum === i) ? ' on' : ''}${i === now.getDay() ? ' today' : ''}" aria-label="${DN[i]}">${l}</div>`).join('');
-$('fb').innerHTML = fbs.length ? fbs.map(f => {
+// one-date changes sent by the club replace that day's usual training
+const fbFor = d => { const c = (DATA.fbChanges || []).find(x => x.date === d); return c || DATA.football.find(x => x.dayNum === U(d).getUTCDay()); };
+const chg = (DATA.fbChanges || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+$('fb').innerHTML = chg.map(f => {
+  const time = T(f.gather ? `Be there ${f.gather} · starts ${f.start}${f.end ? ' · ends ' + f.end : ''}` : `${f.start}${f.end ? ' – ' + f.end : ''}`);
+  return `<div class="card fb" style="border-color:var(--a);box-shadow:0 0 0 1px var(--a)"><div class="day">${DN[U(f.date).getUTCDay()].slice(0,3)}<small>${U(f.date).getUTCDate()} ${MO[U(f.date).getUTCMonth()]}</small></div><div><b>⚠️ Changed · ${esc(time)}</b><div class="meta">📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}${f.note ? ' · ' + esc(f.note) : ''}</div></div></div>`;
+}).join('') + (fbs.length ? fbs.map(f => {
   const isToday = f.dayNum === now.getDay();
   const time = T(f.gather ? `Be there ${f.gather} · starts ${f.start}${f.end ? ' · ends ' + f.end : ''}` : `${f.start}${f.end ? ' – ' + f.end : ''}`);
   return `<div class="card fb"><div class="day">${DN[f.dayNum].slice(0,3)}<small>${isToday ? 'today' : ''}</small></div><div><b>${esc(time)}</b><div class="meta">📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}${f.note ? ' · ' + esc(f.note) : ''}</div></div></div>`;
-}).join('') : '<div class="card empty">No training saved yet.</div>';
+}).join('') : '<div class="card empty">No training saved yet.</div>');
 
 // calendar
 const cal = DATA.agenda.filter(a => a.end >= today);
@@ -189,7 +195,7 @@ const nx = [];
 hw.filter(h => h.test).forEach(h => nx.push([h.due, 0, `${rel(h.due)}: ${sj(h.subject)[1]} test`]));
 DATA.agenda.filter(a => a.start >= today && exam(a)).forEach(a => nx.push([a.start, 0, `${rel(a.start)}: ${a.title}${a.time ? ' · ' + a.time : ''}`]));
 hw.filter(h => !h.test).slice(0, 1).forEach(h => nx.push([h.due, 2, `${rel(h.due)}: ${sj(h.subject)[1]} homework`]));
-for (let i = 0; i < 7; i++) { const d = add(today, i), f = DATA.football.find(x => x.dayNum === U(d).getUTCDay()); if (f) { nx.push([d, 1, `${rel(d)}: ⚽ ${f.gather ? 'be there ' + f.gather : 'training ' + f.start} at ${f.place}`]); break; } }
+for (let i = 0; i < 7; i++) { const d = add(today, i), f = fbFor(d); if (f) { nx.push([d, 1, `${rel(d)}: ⚽ ${f.gather ? 'be there ' + f.gather : 'training ' + f.start} at ${f.place}`]); break; } }
 nx.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
 $('next').innerHTML = nx.length ? nx.slice(0, 2).map(x => `<p>${esc(T(x[2]))}</p>`).join('') : '<p>Nothing planned. Enjoy! 🎉</p>';
 }
@@ -213,6 +219,7 @@ for name, k in KIDS.items():
         "homework": [h for h in D["homework"] if h["kid"] == name],
         "timetable": [t for t in D["timetable"] if t["kid"] == name],
         "football": [f for f in D["football"] if f["kid"] == name],
+        "fbChanges": [f for f in D["football_changes"] if f["kid"] == name],
         "resources": [r for r in D["resources"] if r["kid"] == name],
         "agenda": [a for a in D["agenda"] if a["who"] in (name, "Both")],
     }
