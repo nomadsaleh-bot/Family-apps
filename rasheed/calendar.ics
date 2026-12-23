@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:4fb585028d83a16e41dc@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;TZID=Africa/Cairo:20261227T164500
 DURATION:PT1H45M
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -19,7 +19,7 @@ DESCRIPTION:Be there 4:45 PM\, training starts 5:00 PM. Kit: White kit
 END:VEVENT
 BEGIN:VEVENT
 UID:e3b36987a93d97b1c8ed@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;TZID=Africa/Cairo:20261228T180000
 DURATION:PT1H45M
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -29,7 +29,7 @@ DESCRIPTION:Be there 6:00 PM\, training starts 6:30 PM. Kit: Navy kit
 END:VEVENT
 BEGIN:VEVENT
 UID:9b15c16a296fc66a1647@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;TZID=Africa/Cairo:20261223T180000
 DURATION:PT1H45M
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -40,7 +40,7 @@ DESCRIPTION:Be there 6:00 PM\, training starts 6:15 PM. Kit: White kit + bo
 END:VEVENT
 BEGIN:VEVENT
 UID:abe243afc9eb1490c66a@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;TZID=Africa/Cairo:20261226T190000
 DTEND;TZID=Africa/Cairo:20261226T203000
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -50,29 +50,116 @@ DESCRIPTION:Be there 7:00 PM\, training starts 7:15 PM until 8:30 PM. Indiv
  idual skills\, whole team
 END:VEVENT
 BEGIN:VEVENT
-UID:fd2edaa4fd99dca691f2@family-apps
-DTSTAMP:20261223T152154Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:📚 English homework due
-DESCRIPTION:CW: Listening p24\nSpeaking 25 C\, D\nHW: P 14 (A-B)\nFind atta
- ched the tracks
+UID:da2cedee1d53e1762836@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:تم اليوم مراجعة الوحدة الأولى كامل
+ ة + النحو + حل تدريبات متنوعة         بالتوفي
+ ق والتفوق للجميع
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:9a1abaa28b0e175b4eed@family-apps
-DTSTAMP:20261223T152154Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:📚 Français homework due
-DESCRIPTION:- Fiches sur la nature et la fonction\n- Apprendre par coeur le
- s 8 natures et les 7 fonctions de la leçon.\n- Regarder la vidéo sur la 
- nature et la fonction.\n- Réviser l'imparfait et le passé simple.
+UID:48b1972a9a6a36674785@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:الواجب تكملة الناقص من كتاب الوزار
+ ة وكتاب التقييمات لوضع الدرجات كاملة لمن
+  أكمل الناقص منها
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1f8d66f95e72f31e2a7c@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:ا
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7524245bb3f834d13182@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:وضع درجاتهم وهذا من أجل مصلحة الجم
+ يع      ومع تمنياتي بالتوفيق للجميع والحصو
+ ل على أفضل  الدرجات بإذن الل
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7524245bb3f834d13182@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:وضع درجاتهم وهذا من أجل مصلحة الجم
+ يع      ومع تمنياتي بالتوفيق للجميع والحصو
+ ل على أفضل  الدرجات بإذن الل
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:54d439c8e6f05b72b5db@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:تم اليوم عمل مراجعة على دروس القرا
+ ءة وتم حل تدريبات على القراءة والنحو
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:54d439c8e6f05b72b5db@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:تم اليوم عمل مراجعة على دروس القرا
+ ءة وتم حل تدريبات على القراءة والنحو
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:474a321d5d915f8409b0@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:📚 Religion homework due
+DESCRIPTION:برجاء إحضار كتاب الدين يوم الأحد ا
+ لقادم
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a16ba14ff6d66959ad8d@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:📝 Maths test
+DESCRIPTION:Evaluation sur chapitre 5: les fractions. Ci-joint des révisio
+ ns avec les corrigés.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:79957a1dcccdaea70256@family-apps
+DTSTAMP:20261223T155242Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:تم اليوم مراجعة شاملة وتم التركيز 
+ على الأسىلة المقالية وكيفية التعامل معه
+ ا والاهتمام الخاص بالقواعد النحوية وكيف
+ ية الإعراب والتفريق بين الأفعال الناسخة 
+ والحروف  الناسخة وعملهما وكذلك التدريبا 
+ على كتابة التعبير وتم حل نموذج شامل من كت
+ اب الوزارة
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:e4e7213545aa0db41f93@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:📝 Technologie test
@@ -81,51 +168,65 @@ DESCRIPTION:evaluation sur el chapitre des objets techniques: réviser les
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:1e66fd37498a6c7c5585@family-apps
-DTSTAMP:20261223T152154Z
+UID:df20426f5e4855ebba0a@family-apps
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:📝 Histoire-Géo test
-DESCRIPTION:Présentation du projet de géographie le dimanche 10 janvier\,
-  dès la rentrée (en groupe\, notée sur 15). PowerPoint sur clé USB\, g
- rand panneau ou maquette. Ne pas lire sur papier.
+SUMMARY:📚 English homework due
+DESCRIPTION:CW: Listening p24\nSpeaking 25 C\, D\nHW: P 14 (A-B)\nFind a
+ ttached the tracks
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:a50f75b189722c787031@family-apps
-DTSTAMP:20261223T152154Z
+UID:a89e16de951d934119e9@family-apps
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:📚 Maths homework due
-DESCRIPTION:(No hand-in date given yet) Devoir noté à faire seul pendant 
- les vacances\, sans calculatrice\, avec toutes les étapes.
+SUMMARY:📚 Français homework due
+DESCRIPTION:- Fiches sur la nature et la fonction \n- Apprendre par coeur l
+ es 8 natures et les 7 fonctions de la leçon.\n- Regarder la vidéo sur la
+  nature et la fonction.\n- Réviser l'imparfait et le passé simple.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:668891c8d149e477aeb7@family-apps
-DTSTAMP:20261223T152154Z
+UID:79a0f94742174bbcdeb8@family-apps
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:📝 DOCUMENTATION test
-DESCRIPTION:(No hand-in date given yet) Terminer la lecture du roman Le Roy
- aume de Kensuké pendant les vacances. Évaluation après les vacances\, d
- ate à confirmer.
+SUMMARY:📚 Arabe homework due
+DESCRIPTION:السلام عليكم ورحمة الله وبركاته  ا
+ لسادة أولياء الأمور الكرام .....تحية طيبة 
+ وبعد.      لقد تم الانتهاء من المنهج كاملًا
+  عدة مرات وتمت قراءة دروس القراءة ومشاهد
+ تها قيديو بالذكاء الاصطناعي عدة مرات وتم
+  تخقيظ وترديد المفرادات كثيرًا وكذلك الن
+ صوص والنحو تم شرح المنهج عدة مرات وتم حل 
+ تدريبات كثيرة ومتنوعه عليه من خلال كتاب 
+ الوزارة وكتاب التقييمات ومن خلال الألعا
+ ب التعليمية الممتعة (بوربوينت متحرك وناط
+ ق) وتم تحقيز الطلاب بوسائل متعددة لزرع ال
+ ثقة في أنفسهم للعامل مع اللغة العربية بس
+ هولة وعن فهم وتم حل كتاب الوزارة والتقيي
+ مات وتم مراجعة القواعد الإملائية وعمل إم
+ لاء يومي مرات عديدة      أتمنى لجميع الطلا
+ ب التوفيق والتفوق والحصول على أعلى الدرج
+ ات       تحياتي للجميع
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ea099478b22023fdf206@family-apps
-DTSTAMP:20261223T152154Z
+UID:149f23a4e8302934e5ae@family-apps
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
-SUMMARY:📚 English homework due
-DESCRIPTION:CW: Quiz 2\nHW: Winter break homework\nRead Wonder from 52-162 
- then answer the questions. (the paper is sent with you and also attached h
- ere). Have a lovely vacation <3 <3
+SUMMARY:📝 English test
+DESCRIPTION:CW: Quiz 2\nHW: Winter break homework\nRead Wonder from 52-16
+ 2 then answer the questions. (the paper is sent with you and also attached
+  here). Have a lovely vacation <3 <3
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:303ecc54f96e9c9e5fc4@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:📚 Religion homework due
@@ -134,18 +235,17 @@ DESCRIPTION:حل مراجعة الوحدة الثالثة والنهائي
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:c61114d3131aa8898188@family-apps
-DTSTAMP:20261223T152154Z
+UID:717e3b0899706867266f@family-apps
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:📚 Musique homework due
-DESCRIPTION:La valse: https://www.music-chenier.com/6eme-sequence-3 + 4 You
- Tube videos (already in resources.json)
+DESCRIPTION:La valse
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fd750265f47273be5296@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20270110
 TRANSP:TRANSPARENT
@@ -153,7 +253,7 @@ SUMMARY:🏖️ Vacances de fin d'année
 END:VEVENT
 BEGIN:VEVENT
 UID:080ea69361b644ff948f@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 TRANSP:TRANSPARENT
@@ -161,7 +261,7 @@ SUMMARY:📌 Fête de la police (off)
 END:VEVENT
 BEGIN:VEVENT
 UID:8edc9fa3d7d8f15ca2fe@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270314
 TRANSP:TRANSPARENT
@@ -169,7 +269,7 @@ SUMMARY:🏖️ Vacances de printemps / Aïd el-Fitr
 END:VEVENT
 BEGIN:VEVENT
 UID:d2e7c74a7438fc0f5a32@family-apps
-DTSTAMP:20261223T152154Z
+DTSTAMP:20261223T155242Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270504
 TRANSP:TRANSPARENT

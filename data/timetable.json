@@ -1,5 +1,75 @@
 [
  {
+  "kid": "Soleiman",
+  "start": "08:00",
+  "end": "08:50",
+  "subject": "ARABE PN",
+  "teacher": "SHEHATA M.",
+  "room": "Salle 15",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "08:50",
+  "end": "09:40",
+  "subject": "FRANCAIS",
+  "teacher": "THOMAS J.",
+  "room": "Salle 1",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "10:00",
+  "end": "10:50",
+  "subject": "FRANCAIS",
+  "teacher": "THOMAS J.",
+  "room": "Salle 1",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "10:50",
+  "end": "11:40",
+  "subject": "SVT",
+  "teacher": "BORSALI C.",
+  "room": "Labo 2",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "11:40",
+  "end": "12:30",
+  "subject": "MATHEMATIQUES",
+  "teacher": "KHALED M.",
+  "room": "Salle 8 Musique",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "13:35",
+  "end": "14:20",
+  "subject": "ANGLAIS",
+  "teacher": "SALAH A.",
+  "room": "Salle 9",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "14:20",
+  "end": "15:05",
+  "subject": "DOCUMENTATION",
+  "teacher": "FAROUK H.",
+  "room": "Salle CDI",
+  "status": null,
+  "date": "2027-01-11"
+ },
+ {
   "kid": "Rasheed",
   "start": "08:00",
   "end": "08:50",
@@ -7,17 +77,17 @@
   "teacher": "SALEH A.",
   "room": "Salle 14",
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  },
  {
   "kid": "Rasheed",
   "start": "08:50",
-  "end": "10:00",
-  "subject": "PHYSIQUE-CHIMIE",
-  "teacher": "ELHAMY S.",
-  "room": "Salle 1",
+  "end": "09:40",
+  "subject": "ANGLAIS",
+  "teacher": "ELRAKHAWY S.",
+  "room": "Salle 3",
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  },
  {
   "kid": "Rasheed",
@@ -27,7 +97,7 @@
   "teacher": "FAROUK H.",
   "room": "Salle 5",
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  },
  {
   "kid": "Rasheed",
@@ -37,106 +107,36 @@
   "teacher": "KHALED A.",
   "room": null,
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  },
  {
   "kid": "Rasheed",
   "start": "11:40",
-  "end": "12:50",
-  "subject": "TECHNOLOGIE",
-  "teacher": "DAFRI M.",
-  "room": "Salle TECHNO",
+  "end": "12:30",
+  "subject": "RELIGION PN",
+  "teacher": "FAHMY E.",
+  "room": "Salle 14",
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  },
  {
   "kid": "Rasheed",
   "start": "13:35",
   "end": "14:20",
-  "subject": "MATIERE SOCIALE PN",
-  "teacher": "ISMAIL E.",
-  "room": "Salle 4",
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Rasheed",
-  "start": "14:20",
-  "end": "15:05",
   "subject": "FRANCAIS",
   "teacher": "KANDIL L.",
   "room": "Salle 2",
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  },
  {
-  "kid": "Soleiman",
-  "start": "08:00",
-  "end": "08:50",
-  "subject": "EPS",
-  "teacher": "HAMADI T.",
-  "room": null,
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Soleiman",
-  "start": "08:50",
-  "end": "10:00",
-  "subject": "EDUCATION MUSICALE",
-  "teacher": "GALAL M.",
-  "room": "Salle 8 Musique",
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Soleiman",
-  "start": "10:00",
-  "end": "10:50",
-  "subject": "ARABE PN",
-  "teacher": "SHEHATA M.",
-  "room": "Salle 17",
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Soleiman",
-  "start": "10:50",
-  "end": "11:40",
-  "subject": "EPS",
-  "teacher": "HAMADI T.",
-  "room": null,
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Soleiman",
-  "start": "11:40",
-  "end": "12:50",
-  "subject": "EPS",
-  "teacher": "HAMADI T.",
-  "room": null,
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Soleiman",
-  "start": "13:35",
-  "end": "14:20",
-  "subject": "TECHNOLOGIE",
-  "teacher": "DAFRI M.",
-  "room": "Salle TECHNO",
-  "status": null,
-  "date": "2027-01-10"
- },
- {
-  "kid": "Soleiman",
+  "kid": "Rasheed",
   "start": "14:20",
   "end": "15:05",
-  "subject": "ESPAGNOL",
-  "teacher": "MECKY R.",
-  "room": "Salle 6",
+  "subject": "SVT",
+  "teacher": "DJITIHADI J.",
+  "room": "Salle TECHNO",
   "status": null,
-  "date": "2027-01-10"
+  "date": "2027-01-11"
  }
 ]
