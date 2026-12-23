@@ -218,7 +218,7 @@ for name, k in KIDS.items():
     }
     out = (TEMPLATE.replace("__NAME__", name).replace("__COLOR__", k["color"]).replace("__DEEP__", k["deep"]).replace("__ON__", k["on"]).replace("__LOW__", name.lower())
            .replace("__CLS__", k["cls"]).replace("__LVL__", k["lvl"]).replace("__INI__", k["ini"])
-           .replace("__UPDATED__", "Sun 20 Dec 2026, 2 PM")
+           .replace("__UPDATED__", os.environ.get("FAMILY_APP_UPDATED", "Sun 20 Dec 2026, 2 PM"))
            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
     SW = "<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>\n</body>"

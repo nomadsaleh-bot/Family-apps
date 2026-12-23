@@ -1,0 +1,60 @@
+# Refreshes the three apps from Pronote: 6 AM, 9 AM, 12 PM, 3 PM, 6 PM and 9 PM Cairo time, plus "Run workflow" by hand.
+# Needs repository secrets PRONOTE_USER, PRONOTE_PASS and NOMAD_PASSWORD (PRONOTE_PIN only if Pronote asks for a PIN).
+# This repository is public, so its logs are public: the scripts print counts only, never names, homework or grades.
+name: Refresh from Pronote
+on:
+  schedule:
+    - cron: "0 4,7,10,13,16,19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install --quiet pronotepy==2.15.7 cryptography icalendar
+      - name: Check secrets
+        env:
+          U: ${{ secrets.PRONOTE_USER }}
+          P: ${{ secrets.PRONOTE_PASS }}
+          N: ${{ secrets.NOMAD_PASSWORD }}
+        run: |
+          [ -n "$U" ] || { echo "::error::Add the PRONOTE_USER secret"; exit 1; }
+          [ -n "$P" ] || { echo "::error::Add the PRONOTE_PASS secret"; exit 1; }
+          [ -n "$N" ] || { echo "::error::Add the NOMAD_PASSWORD secret"; exit 1; }
+      - name: Fetch from Pronote
+        env:
+          PRONOTE_USER: ${{ secrets.PRONOTE_USER }}
+          PRONOTE_PASS: ${{ secrets.PRONOTE_PASS }}
+          PRONOTE_PIN: ${{ secrets.PRONOTE_PIN }}
+        run: python tools/fetch_pronote.py "$RUNNER_TEMP/private"
+      - name: Rebuild the apps
+        env:
+          FAMILY_APP_PASSWORD: ${{ secrets.NOMAD_PASSWORD }}
+        run: |
+          export FAMILY_APP_UPDATED="$(TZ=Africa/Cairo date '+%a %-d %b, %-I:%M %p')"
+          python tools/gen_kid.py
+          python tools/make_ics.py
+          python tools/build_family.py "$RUNNER_TEMP/private"
+          rm -rf "$RUNNER_TEMP/private"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data rasheed soleiman family
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -q -m "Pronote refresh $(TZ=Africa/Cairo date '+%a %-d %b %-I:%M %p')"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages will pick up the push on its own"
