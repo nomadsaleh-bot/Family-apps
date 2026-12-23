@@ -1,142 +1,142 @@
 [
-{
-"kid": "Rasheed",
-"start": "08:00",
-"end": "08:50",
-"subject": "ARTS PLASTIQUES",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Rasheed",
-"start": "08:50",
-"end": "09:40",
-"subject": "PHYSIQUE-CHIMIE",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Rasheed",
-"start": "10:00",
-"end": "10:50",
-"subject": "HISTOIRE-GEOGRAPHIE",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Rasheed",
-"start": "10:50",
-"end": "11:40",
-"subject": "EPS",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Rasheed",
-"start": "11:40",
-"end": "12:30",
-"subject": "EDUCATION MUSICALE",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Rasheed",
-"start": "13:35",
-"end": "14:20",
-"subject": "MATIERE SOCIALE PN",
-"teacher": "ISMAIL E.",
-"room": "Salle 4",
-"status": "Prof absent",
-"date": "2026-12-20"
-},
-{
-"kid": "Rasheed",
-"start": "14:20",
-"end": "15:05",
-"subject": "FRANCAIS",
-"teacher": "KANDIL L.",
-"room": "Salle 2",
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "08:00",
-"end": "08:50",
-"subject": "EPS",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "08:50",
-"end": "09:40",
-"subject": "ARTS PLASTIQUES",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "10:00",
-"end": "10:50",
-"subject": "ARABE PN",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "10:50",
-"end": "11:40",
-"subject": "EPS",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "11:40",
-"end": "12:30",
-"subject": "PHYSIQUE-CHIMIE",
-"teacher": null,
-"room": null,
-"status": null,
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "13:35",
-"end": "14:20",
-"subject": "TECHNOLOGIE",
-"teacher": "DAFRI M.",
-"room": "Salle TECHNO",
-"status": "Cours annulé",
-"date": "2026-12-20"
-},
-{
-"kid": "Soleiman",
-"start": "14:20",
-"end": "15:05",
-"subject": "MATIERE SOCIALE PN",
-"teacher": "ISMAIL E.",
-"room": "Salle 4",
-"status": "Prof absent",
-"date": "2026-12-20"
-}
+ {
+  "kid": "Rasheed",
+  "start": "08:00",
+  "end": "08:50",
+  "subject": "ARABE PN",
+  "teacher": "SALEH A.",
+  "room": "Salle 14",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Rasheed",
+  "start": "08:50",
+  "end": "10:00",
+  "subject": "PHYSIQUE-CHIMIE",
+  "teacher": "ELHAMY S.",
+  "room": "Salle 1",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Rasheed",
+  "start": "10:00",
+  "end": "10:50",
+  "subject": "HISTOIRE-GEOGRAPHIE",
+  "teacher": "FAROUK H.",
+  "room": "Salle 5",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Rasheed",
+  "start": "10:50",
+  "end": "11:40",
+  "subject": "EPS",
+  "teacher": "KHALED A.",
+  "room": null,
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Rasheed",
+  "start": "11:40",
+  "end": "12:50",
+  "subject": "TECHNOLOGIE",
+  "teacher": "DAFRI M.",
+  "room": "Salle TECHNO",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Rasheed",
+  "start": "13:35",
+  "end": "14:20",
+  "subject": "MATIERE SOCIALE PN",
+  "teacher": "ISMAIL E.",
+  "room": "Salle 4",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Rasheed",
+  "start": "14:20",
+  "end": "15:05",
+  "subject": "FRANCAIS",
+  "teacher": "KANDIL L.",
+  "room": "Salle 2",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "08:00",
+  "end": "08:50",
+  "subject": "EPS",
+  "teacher": "HAMADI T.",
+  "room": null,
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "08:50",
+  "end": "10:00",
+  "subject": "EDUCATION MUSICALE",
+  "teacher": "GALAL M.",
+  "room": "Salle 8 Musique",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "10:00",
+  "end": "10:50",
+  "subject": "ARABE PN",
+  "teacher": "SHEHATA M.",
+  "room": "Salle 17",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "10:50",
+  "end": "11:40",
+  "subject": "EPS",
+  "teacher": "HAMADI T.",
+  "room": null,
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "11:40",
+  "end": "12:50",
+  "subject": "EPS",
+  "teacher": "HAMADI T.",
+  "room": null,
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "13:35",
+  "end": "14:20",
+  "subject": "TECHNOLOGIE",
+  "teacher": "DAFRI M.",
+  "room": "Salle TECHNO",
+  "status": null,
+  "date": "2027-01-10"
+ },
+ {
+  "kid": "Soleiman",
+  "start": "14:20",
+  "end": "15:05",
+  "subject": "ESPAGNOL",
+  "teacher": "MECKY R.",
+  "room": "Salle 6",
+  "status": null,
+  "date": "2027-01-10"
+ }
 ]

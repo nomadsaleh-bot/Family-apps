@@ -1,79 +1,128 @@
 [
-{
-"kid": "Rasheed",
-"due": "2026-12-21",
-"subject": "ARABE PN",
-"text": "تم اليوم عمل مراجعة على دروس القراءة وتم حل تدريبات على القراءة والنحو",
-"files": [],
-"done": false,
-"test": false
-},
-{
-"kid": "Rasheed",
-"due": "2026-12-21",
-"subject": "RELIGION PN",
-"text": "برجاء إحضار كتاب الدين يوم الأحد القادم",
-"files": [],
-"done": false,
-"test": false
-},
-{
-"kid": "Rasheed",
-"due": "2026-12-22",
-"subject": "MATHEMATIQUES",
-"text": "Évaluation sur le chapitre 5 : les fractions. Révisions avec corrigés jointes.",
-"files": [
-"correction de la révision 1.pdf",
-"correction de la révision 2.pdf",
-"correction de la révision 3.pdf",
-"correction du devoir 1.pdf",
-"correction du devoir 2.pdf",
-"correction du devoir 3.pdf",
-"devoir fractions.pdf",
-"Revision_fractions.pdf"
-],
-"done": false,
-"test": true
-},
-{
-"kid": "Rasheed",
-"due": "2027-01-10",
-"subject": "ANGLAIS",
-"text": "CW: Listening p24, Speaking 25 C, D. HW: P 14 (A-B). Audio tracks attached.",
-"files": [
-"Close-up A1+ WB_Track 2.1.mp3",
-"Close-up A1+ WB_Track 2.2.mp3"
-],
-"done": false,
-"test": false
-},
-{
-"kid": "Rasheed",
-"due": "2027-01-10",
-"subject": "TECHNOLOGIE",
-"text": "Évaluation sur le chapitre des objets techniques : réviser les deux synthèses.",
-"files": [],
-"done": false,
-"test": true
-},
-{
-"kid": "Rasheed",
-"due": "2027-01-11",
-"subject": "ANGLAIS",
-"text": "CW: Quiz 2. HW (winter break): read Wonder p.52–162 and answer the questions (paper sent home + attached).",
-"files": [
-"Wonder questions (paper sent home)"
-],
-"done": false,
-"test": false
-},
-{
-"kid": "Soleiman",
-"due": "2026-12-21",
-"subject": "HISTOIRE-GEOGRAPHIE",
-"text": "Examen DNB Histoire-Géo-EMC : Ch.1 la Première Guerre mondiale ; Ch.2 régimes totalitaires et démocraties fragilisées (France, Espagne) ; Ch.11 les aires urbaines en France ; Thème 1 les règles du jeu démocratique. Étudier les dates, les documents vus en classe et la carte des aires urbaines.",
-"files": [],
-"done": false,
-"test": true
-}
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "ANGLAIS",
+  "text": "CW: Listening p24\nSpeaking 25 C, D\nHW: P 14 (A-B)\nFind attached the tracks",
+  "files": [
+   "Close-up A1+ WB_Track 2.1.mp3",
+   "Close-up A1+ WB_Track 2.2.mp3"
+  ],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "FRANCAIS",
+  "text": "- Fiches sur la nature et la fonction\n- Apprendre par coeur les 8 natures et les 7 fonctions de la leçon.\n- Regarder la vidéo sur la nature et la fonction.\n- Réviser l'imparfait et le passé simple.",
+  "files": [
+   "Nature et Fonction (link)",
+   "Séance 12.pdf (lesson 21 Dec)"
+  ],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "TECHNOLOGIE",
+  "text": "evaluation sur el chapitre des objets techniques: réviser les deux synthèses",
+  "files": [],
+  "done": false,
+  "test": true
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "HISTOIRE-GEOGRAPHIE",
+  "text": "Présentation du projet de géographie le dimanche 10 janvier, dès la rentrée (en groupe, notée sur 15). PowerPoint sur clé USB, grand panneau ou maquette. Ne pas lire sur papier.",
+  "files": [],
+  "done": false,
+  "test": true
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "MATHEMATIQUES",
+  "text": "(No hand-in date given yet) Devoir noté à faire seul pendant les vacances, sans calculatrice, avec toutes les étapes.",
+  "files": [
+   "Devoir noté sommative pdf.pdf"
+  ],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-10",
+  "subject": "DOCUMENTATION",
+  "text": "(No hand-in date given yet) Terminer la lecture du roman Le Royaume de Kensuké pendant les vacances. Évaluation après les vacances, date à confirmer.",
+  "files": [
+   "kensuké pronote.docx"
+  ],
+  "done": false,
+  "test": true
+ },
+ {
+  "kid": "Soleiman",
+  "due": "2027-01-10",
+  "subject": "ARABE PN",
+  "text": "تم توزيع 7 نماذج استرشادية على الطلاب بالأمس\nواجب الإجازة / حل النماذج الاسترشادية وكتب التقييمات ص 42-43-69-70-71",
+  "files": [],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Soleiman",
+  "due": "2027-01-10",
+  "subject": "MATHEMATIQUES",
+  "text": "Devoir de vacances : Sujet 1 obligatoire, Sujet 2 bonus. (due back at school)",
+  "files": [
+   "Devoir vacances 3e Noel 2026 Sujet 1 (Obligatoire).pdf",
+   "Devoir vacances 3e Noel 2026 Sujet 2 (Bonus).pdf"
+  ],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-11",
+  "subject": "ANGLAIS",
+  "text": "CW: Quiz 2\nHW: Winter break homework\nRead Wonder from 52-162 then answer the questions. (the paper is sent with you and also attached here). Have a lovely vacation <3 <3",
+  "files": [],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-11",
+  "subject": "RELIGION PN",
+  "text": "حل مراجعة الوحدة الثالثة والنهائية في الكتاب المدرسي",
+  "files": [
+   "حل مراجعة الوحدة الثالثة.pdf (lesson 21 Dec)"
+  ],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Soleiman",
+  "due": "2027-01-13",
+  "subject": "PHYSIQUE-CHIMIE",
+  "text": "Cours interactif sur les transformations chimiques. Un exercice bilan est également à réaliser et à me rendre à la rentrée. Revoir aussi mouvements et interactions pour le brevet blanc.",
+  "files": [
+   "Cours_Les_transformations_chimiques_3e_version_PDF.pdf",
+   "Les transformations chimiques – Cours interactif 3e.html"
+  ],
+  "done": false,
+  "test": false
+ },
+ {
+  "kid": "Rasheed",
+  "due": "2027-01-17",
+  "subject": "EDUCATION MUSICALE",
+  "text": "La valse: https://www.music-chenier.com/6eme-sequence-3 + 4 YouTube videos (already in resources.json)",
+  "files": [],
+  "done": false,
+  "test": false
+ }
 ]
