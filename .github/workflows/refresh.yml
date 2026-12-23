@@ -1,10 +1,10 @@
-# Refreshes the three apps from Pronote: 6 AM, 9 AM, 12 PM, 3 PM, 6 PM and 9 PM Cairo time, plus "Run workflow" by hand.
+# Refreshes the three apps from Pronote at 23 past 6 AM, 9 AM, 12 PM, 3 PM, 6 PM and 9 PM Cairo time (off the busy top of the hour, when GitHub drops scheduled runs), plus "Run workflow" by hand.
 # Needs repository secrets PRONOTE_USER, PRONOTE_PASS and NOMAD_PASSWORD (PRONOTE_PIN only if Pronote asks for a PIN).
 # This repository is public, so its logs are public: the scripts print counts only, never names, homework or grades.
 name: Refresh from Pronote
 on:
   schedule:
-    - cron: "0 4,7,10,13,16,19 * * *"
+    - cron: "23 4,7,10,13,16,19 * * *"
   workflow_dispatch:
 permissions:
   contents: write
