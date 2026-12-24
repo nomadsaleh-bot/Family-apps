@@ -151,6 +151,9 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 .dp .it:first-of-type{border-top:0}
 .brk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
 .yrsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#cfcfd6;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;margin:0 0 10px}
+.upd i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:none}
+.upd.old i{background:var(--warn);box-shadow:0 0 8px var(--warn)}.upd.old{color:var(--warn)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -170,7 +173,7 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 <div id="app" hidden>
 <div class="wrap">
   <header class="hd">
-    <div><div class="date" id="today"></div><h1>Nomad<span>.</span></h1><div class="sub" id="upd"></div></div>
+    <div><div class="upd" id="upd"></div><div class="date" id="today"></div><h1>Nomad<span>.</span></h1></div>
     <div class="tools"><a class="ghost" href="https://e020000a.index-education.net/pronote/mobile.parent.html" target="_blank" rel="noopener">🎓 Pronote ↗</a><button class="ghost" id="lockbtn" type="button">🔒 Lock</button></div>
   </header>
   <nav role="tablist" aria-label="Views">
@@ -376,6 +379,9 @@ $('view').addEventListener('click', e => {
   else if (d) { SEL = d.dataset.day; render('cal'); }
 });
 
+const updLine = (el, label, iso) => { if (!el) return; const t = iso ? new Date(iso) : null, h = t && !isNaN(t) ? (Date.now() - t) / 36e5 : null;
+  const ago = h == null ? '' : h < 1 ? ' · ' + Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? ' · ' + Math.round(h) + ' h ago' : ' · ' + Math.round(h / 24) + ' days ago';
+  el.innerHTML = '<i></i>'; el.append('Updated from Pronote · ' + (h != null && h < 144 ? label.replace(/ \d+ \w+,/, '') : label) + ago); el.classList.toggle('old', h != null && h > 24); };
 function render(tab) {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === tab)));
   $('view').innerHTML = tab === 'family' ? familyView() : tab === 'cal' ? calView() : kidView(tab);
@@ -386,7 +392,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 function show() {
   $('lock').hidden = true; $('app').hidden = false;
   $('today').textContent = `${DN[now.getDay()]} ${now.getDate()} ${MO[now.getMonth()]} · ${now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening'}`;
-  $('upd').textContent = 'Pronote data as of ' + D.updated;
+  updLine($('upd'), D.updated, D.updatedIso);
   let t = 'family'; try { t = localStorage.getItem('family-app-tab') || 'family'; } catch (_) {}
   render(['family', 'Rasheed', 'Soleiman', 'cal'].includes(t) ? t : 'family');
 }

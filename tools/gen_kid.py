@@ -86,10 +86,14 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .pill b{color:var(--a)}
 footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
 @media(prefers-reduced-motion:no-preference){.res,.file,.pro,nav a{transition:transform .12s,background .15s}.res:active,.file:active,.pro:active{transform:scale(.97)}}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#cfcfd6;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;margin:0 0 10px}
+.upd i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:none}
+.upd.old i{background:var(--warn);box-shadow:0 0 8px var(--warn)}.upd.old{color:var(--warn)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
+  <div class="upd" id="upd"></div>
   <div class="date" id="today">__LVL__ · class __CLS__</div>
   <h1>__NAME__<span>.</span></h1>
   <div class="sub">__LVL__ · class __CLS__ · MLS Section Française</div>
@@ -167,6 +171,10 @@ $('res').innerHTML = DATA.resources.length ? DATA.resources.map(r => {
   return `<a class="res" style="--sc:${c}" href="${esc(ok ? r.url : PRONOTE)}" target="_blank" rel="noopener"><div class="ico">${i}</div><div class="r"><b>${esc(r.name)}</b><small>${esc(n)} · ${esc(fmt(r.date))}${ok ? '' : ' · in Pronote'}</small></div><span class="go">${ok ? 'Open ↗' : 'Pronote ↗'}</span></a>`;
 }).join('') : '<div class="card empty">No new material.</div>';
 
+const updLine = (el, label, iso) => { if (!el) return; const t = iso ? new Date(iso) : null, h = t && !isNaN(t) ? (Date.now() - t) / 36e5 : null;
+  const ago = h == null ? '' : h < 1 ? ' · ' + Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? ' · ' + Math.round(h) + ' h ago' : ' · ' + Math.round(h / 24) + ' days ago';
+  el.innerHTML = '<i></i>'; el.append('Updated from Pronote · ' + (h != null && h < 144 ? label.replace(/ \d+ \w+,/, '') : label) + ago); el.classList.toggle('old', h != null && h > 24); };
+updLine(document.getElementById('upd'), "__UPDATED__", "__UPDATED_ISO__");
 // football
 const fbs = DATA.football.slice().sort((a, b) => ((a.dayNum - now.getDay() + 7) % 7) - ((b.dayNum - now.getDay() + 7) % 7));
 $('fweek').innerHTML = ['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${DATA.football.some(f => f.dayNum === i) ? ' on' : ''}${i === now.getDay() ? ' today' : ''}" aria-label="${DN[i]}">${l}</div>`).join('');
@@ -225,7 +233,7 @@ for name, k in KIDS.items():
     }
     out = (TEMPLATE.replace("__NAME__", name).replace("__COLOR__", k["color"]).replace("__DEEP__", k["deep"]).replace("__ON__", k["on"]).replace("__LOW__", name.lower())
            .replace("__CLS__", k["cls"]).replace("__LVL__", k["lvl"]).replace("__INI__", k["ini"])
-           .replace("__UPDATED__", os.environ.get("FAMILY_APP_UPDATED", "Sun 20 Dec 2026, 2 PM"))
+           .replace("__UPDATED_ISO__", os.environ.get("FAMILY_APP_UPDATED_ISO", "")).replace("__UPDATED__", os.environ.get("FAMILY_APP_UPDATED", "Sun 20 Dec 2026, 2 PM"))
            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
     SW = "<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>\n</body>"

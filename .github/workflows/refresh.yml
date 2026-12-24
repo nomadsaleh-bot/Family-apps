@@ -43,6 +43,7 @@ jobs:
           FAMILY_APP_PASSWORD: ${{ secrets.NOMAD_PASSWORD }}
         run: |
           export FAMILY_APP_UPDATED="$(TZ=Africa/Cairo date '+%a %-d %b, %-I:%M %p')"
+          export FAMILY_APP_UPDATED_ISO="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
           python tools/gen_kid.py
           python tools/make_ics.py
           python tools/build_family.py "$RUNNER_TEMP/private"
