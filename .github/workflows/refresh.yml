@@ -58,3 +58,4 @@ jobs:
           git commit -q -m "Pronote refresh $(TZ=Africa/Cairo date '+%a %-d %b %-I:%M %p')"
           git pull --rebase -X theirs -q origin main && git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages will pick up the push on its own"
+
