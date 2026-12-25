@@ -1,10 +1,11 @@
-# Refreshes the three apps from Pronote every hour at 23 past, 6 AM to 10 PM Cairo time. GitHub drops many scheduled runs, so hourly slots still give several refreshes a day, plus "Run workflow" by hand.
+# Refreshes the three apps from Pronote. Started every 30 minutes, 6 AM to 10:30 PM Cairo, by the outside timer (cron-job.org "Nomad refresh"),
+# and at 3:35 PM by Claude. GitHub's own schedule below is only a backup (7:23 AM, 3:23 PM, 9:23 PM Cairo): it drops and delays runs.
 # Needs repository secrets PRONOTE_USER, PRONOTE_PASS and NOMAD_PASSWORD (PRONOTE_PIN only if Pronote asks for a PIN).
 # This repository is public, so its logs are public: the scripts print counts only, never names, homework or grades.
 name: Refresh from Pronote
 on:
   schedule:
-    - cron: "23 4-20 * * *"
+    - cron: "23 5,13,19 * * *"
   workflow_dispatch:
     inputs:
       test_alert:
