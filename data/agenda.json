@@ -21,6 +21,27 @@
   "who": "Both"
  },
  {
+  "start": "2027-01-11",
+  "end": "2027-01-11",
+  "title": "Examen de mi-année : Arabe",
+  "time": "08:30–11:00",
+  "who": "Rasheed"
+ },
+ {
+  "start": "2027-01-12",
+  "end": "2027-01-12",
+  "title": "Examen de mi-année : Religion",
+  "time": "08:30–10:00",
+  "who": "Rasheed"
+ },
+ {
+  "start": "2027-01-13",
+  "end": "2027-01-13",
+  "title": "Examen de mi-année : Études sociales",
+  "time": "08:30–10:00",
+  "who": "Rasheed"
+ },
+ {
   "start": "2027-01-17",
   "end": "2027-01-17",
   "title": "Examens du certificat égyptien (début)",

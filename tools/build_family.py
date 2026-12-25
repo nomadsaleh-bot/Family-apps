@@ -29,6 +29,11 @@ if cur and base64.b64decode(cur["salt"]) == salt:
         AESGCM(key).decrypt(base64.b64decode(cur["iv"]), base64.b64decode(cur["data"]), None)
     except Exception:
         sys.exit("FAMILY_APP_PASSWORD does not open the current Nomad app. Check the NOMAD_PASSWORD secret.")
+# Parent-only reminders (e.g. fees) live in data/parent_events.enc, encrypted with the same key: the repo is public.
+pe = os.path.join(ROOT, "data", "parent_events.enc")
+if os.path.exists(pe):
+    e = json.load(open(pe))
+    data["parentEvents"] = json.loads(AESGCM(key).decrypt(base64.b64decode(e["iv"]), base64.b64decode(e["data"]), None))
 iv = os.urandom(12)
 ct = AESGCM(key).encrypt(iv, json.dumps(data, ensure_ascii=False).encode(), None)
 enc = {"salt": base64.b64encode(salt).decode(), "iv": base64.b64encode(iv).decode(), "data": base64.b64encode(ct).decode()}

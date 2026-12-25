@@ -227,7 +227,7 @@ $('lockbtn').addEventListener('click', () => { try { localStorage.removeItem(KEY
 // ---------- helpers ----------
 const SUBJ = {MATHEMATIQUES:['📐','Maths','#3b82f6'],FRANCAIS:['📖','Français','#ef4444'],ANGLAIS:['💬','English','#0ea5e9'],ESPAGNOL:['💃','Espagnol','#f97316'],'HISTOIRE-GEOGRAPHIE':['🌍','Histoire-Géo','#a16207'],'PHYSIQUE-CHIMIE':['🧪','Physique-Chimie','#8b5cf6'],SVT:['🧬','SVT','#16a34a'],TECHNOLOGIE:['⚙️','Technologie','#64748b'],EPS:['🏃','Sport (EPS)','#22c55e'],'ARTS PLASTIQUES':['🎨','Arts plastiques','#ec4899'],'EDUCATION MUSICALE':['🎵','Musique','#d946ef'],'ARABE PN':['✍️','Arabe','#059669'],'RELIGION PN':['🕌','Religion','#0d9488'],'MATIERE SOCIALE PN':['🏛️','Études sociales','#b45309']};
 const sj = s => SUBJ[s] || ['📘', s, '#64748b'];
-const KC = { Rasheed: 'k-r', Soleiman: 'k-s', Both: 'k-b' };
+const KC = { Rasheed: 'k-r', Soleiman: 'k-s', Both: 'k-b', You: 'k-b' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T = s => String(s ?? '').replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) => { h = +h; return `${h % 12 || 12}:${mi} ${h < 12 ? 'AM' : 'PM'}`; });
 const pad = n => String(n).padStart(2, '0');
@@ -267,6 +267,7 @@ function familyView() {
   const soon = add(today, 7), al = [];
   D.agenda.filter(a => a.start >= today && a.start <= soon && exam(a)).forEach(a => al.push([a.start, a.who, '📝', 'var(--bad)', a.title, rel(a.start) + (a.time ? ' · ' + a.time : '')]));
   D.homework.filter(h => h.test && h.due >= today && h.due <= soon).forEach(h => al.push([h.due, h.kid, sj(h.subject)[0], 'var(--bad)', sj(h.subject)[1] + ' test', rel(h.due)]));
+  (D.parentEvents || []).filter(e => e.date >= today && e.date <= add(today, 14)).forEach(e => al.push([e.date, 'You', e.icon || '📌', 'var(--warn)', e.title, rel(e.date) + (e.detail ? ' · ' + e.detail : '')]));
   al.sort((a, b) => a[0].localeCompare(b[0]));
   let h = `<h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small></div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
   h += `<h2>🗓️ The next 7 days <small><span style="color:var(--r)">●</span> Rasheed &nbsp;<span style="color:var(--s)">●</span> Soleiman</small></h2><div class="week">`;
@@ -274,6 +275,7 @@ function familyView() {
     const d = add(today, i), dw = U(d).getUTCDay(), hol = D.agenda.find(a => a.start !== a.end && a.start <= d && a.end >= d), ch = [];
     if (hol) ch.push(['0', 'k-b', '', '🏖️ ' + (hol.start === d ? hol.title : 'Holiday')]);
     D.agenda.filter(a => a.start === d && exam(a)).forEach(a => ch.push([a.time || '1', 'ex ' + KC[a.who], a.who + ' · ', '📝 ' + a.title.replace(/É?preuves? communes? 3e(me)? /i, 'Exam: ') + (a.time ? ' ' + a.time : '')]));
+    (D.parentEvents || []).filter(e => e.date === d).forEach(e => ch.push(['0', 'k-b', 'You · ', (e.icon || '📌') + ' ' + e.title]));
     D.homework.filter(x => x.due === d).forEach(x => ch.push(['2', (x.test ? 'ex ' : '') + KC[x.kid], x.kid + ' · ', sj(x.subject)[0] + ' ' + sj(x.subject)[1] + (x.test ? ' test' : ' due')]));
     fbOn(d).forEach(f => ch.push([f.gather || f.start || '3', KC[f.kid], f.kid + ' · ', f.match || f.off ? fbLabel(f) : (f.changed ? '⚠️⚽ changed: ' : '⚽ ') + (f.gather || f.start) + ' ' + f.place.split(' →')[0].replace(' School', '').replace(' Club', '')]));
     ch.sort((a, b) => a[0].localeCompare(b[0]));
@@ -323,7 +325,7 @@ const PH = [['2026-10-06','Armed Forces Day'],['2027-01-07','Coptic Christmas'],
   ['2027-05-16','Eid al-Adha ≈'],['2027-05-17','Eid al-Adha ≈'],['2027-05-18','Eid al-Adha ≈'],['2027-06-06','Islamic New Year ≈'],
   ['2027-06-30','Revolution Day (30 June)'],['2027-07-23','Revolution Day (23 July)'],['2027-08-14','Prophet\u2019s Birthday ≈']];
 const LAYERS = [['off','🏖️ Days off','var(--a)',true],['eg','🇪🇬 Egypt','var(--warn)',true],['Rasheed','Rasheed','var(--r)',true],
-  ['Soleiman','Soleiman','var(--s)',true],['fb','⚽ Football','var(--ok)',false]];
+  ['Soleiman','Soleiman','var(--s)',true],['me','💶 My to-dos','#c084fc',true],['fb','⚽ Football','var(--ok)',false]];
 let LON = {}; try { LON = JSON.parse(localStorage.getItem('nomad-layers') || '{}'); } catch (_) {}
 const lon = id => id in LON ? LON[id] : LAYERS.find(l => l[0] === id)[3];
 let SEL = null;
@@ -337,6 +339,7 @@ function calEvents() {
     else span(a.start, a.end, d => (a.who === 'Both' ? ['Rasheed', 'Soleiman'] : [a.who]).forEach(k => put(d, { l: k, x: exam(a), t: '📝 ' + a.title + (a.time ? ' · ' + a.time : '') })));
   });
   PH.forEach(([d, n]) => put(d, { l: 'eg', t: '🇪🇬 ' + n }));
+  (D.parentEvents || []).forEach(e => put(e.date, { l: 'me', x: /deadline/i.test(e.title), t: `${e.icon || '📌'} ${e.title}${e.detail ? ' · ' + e.detail : ''}` }));
   D.homework.forEach(h => put(h.due, { l: h.kid, x: h.test, t: `${sj(h.subject)[0]} ${sj(h.subject)[1]} ${h.test ? 'test' : 'homework due'}` }));
   for (let d = Y0; d <= Y1; d = add(d, 1)) fbOn(d).forEach(f => put(d, { l: 'fb', who: f.kid, x: f.match, t: `${f.kid} · ${fbLabel(f)}` }));
   return E;
@@ -362,7 +365,7 @@ function calView() {
       const d = `${key}-${pad(dd)}`, ev = (E[d] || []).filter(e => on(e.l)), dw = U(d).getUTCDay();
       const off = ev.some(e => e.l === 'off'), eg = ev.some(e => e.l === 'eg');
       if ((off || eg) && dw !== 5 && dw !== 6) offN++;
-      const dots = ['Rasheed', 'Soleiman', 'fb'].filter(l => ev.some(e => e.l === l)).map(l => `<i class="${ev.some(e => e.l === l && e.x) ? 'x' : ''}" style="--t:${LAYERS.find(x => x[0] === l)[2]}"></i>`).join('');
+      const dots = ['Rasheed', 'Soleiman', 'me', 'fb'].filter(l => ev.some(e => e.l === l)).map(l => `<i class="${ev.some(e => e.l === l && e.x) ? 'x' : ''}" style="--t:${LAYERS.find(x => x[0] === l)[2]}"></i>`).join('');
       const cls = ['cd', dw === 5 || dw === 6 ? 'we' : '', d < today ? 'past' : '', off ? 'off' : '', eg ? 'eg' : '', d === today ? 'today' : '', d === SEL ? 'sel' : ''].filter(Boolean).join(' ');
       cells += `<button type="button" class="${cls}" data-day="${d}" aria-label="${fmt(d)}${ev.length ? ', ' + ev.length + ' items' : ''}">${dd}${dots ? `<span class="ds">${dots}</span>` : ''}</button>`;
     }
