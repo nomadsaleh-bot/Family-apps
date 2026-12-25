@@ -15,7 +15,7 @@ Change the list (any Claude chat; needs FAMILY_APP_PASSWORD from the private sec
   Every change is committed and pushed, then the Reminders workflow is started so a reminder due soon is not missed.
   Add --no-push to only write the file.
 
-Options: --to a,b   --kind alert|alarm|medicine   --at "YYYY-MM-DD HH:MM" (one time)   --times HH:MM,HH:MM
+Options: --to a,b   --kind alert|ring|alarm|medicine   --at "YYYY-MM-DD HH:MM" (one time)   --times HH:MM,HH:MM
          --days sun,mon,... (default every day)   --dates YYYY-MM-DD,...   --from / --until YYYY-MM-DD
          --title   --text   --url   --sound (Pushover sound name; alarms default to the long "persistent")   --escalate-to nomad --after 15 (medicine: default nomad after 15 min)
 
@@ -40,7 +40,7 @@ SENT = os.path.join(ROOT, "data", "reminders_sent.json")
 TZ = ZoneInfo("Africa/Cairo")
 APP = "https://nomadsaleh-bot.github.io/Family-apps/family/"
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
-TITLE = {"alert": "🔔 Reminder", "alarm": "⏰ Alarm", "medicine": "💊 Medicine"}
+TITLE = {"alert": "🔔 Reminder", "ring": "🔔 Reminder", "alarm": "⏰ Alarm", "medicine": "💊 Medicine"}
 LOOKBACK = dt.timedelta(minutes=20)  # a reminder whose run started late is still sent, once
 
 
@@ -226,7 +226,7 @@ def apply(r, a):
             sys.exit(f"Unknown person: {', '.join(bad)} (use {', '.join(push.PEOPLE)})")
     if a.kind:
         if a.kind not in push.KINDS:
-            sys.exit("kind must be alert, alarm or medicine")
+            sys.exit("kind must be alert, ring, alarm or medicine")
         r["kind"] = a.kind
     if a.at:
         r["at"] = dt.datetime.fromisoformat(a.at.replace(" ", "T")).strftime("%Y-%m-%dT%H:%M")
@@ -300,7 +300,7 @@ def main(argv):
         if snd:
             push.send(who, f"🔊 Sound sample: {snd}", "Tell Claude if you want this one for alarms.", "alert", sound=snd)
             return print("sound sample sent")
-        push.send(who, {"alert": "Nomad alerts are working ✅", "alarm": "⏰ Test alarm", "medicine": "💊 Test medicine alarm"}[kind],
+        push.send(who, {"alert": "Nomad alerts are working ✅", "ring": "🔔 Test ring", "alarm": "⏰ Test alarm", "medicine": "💊 Test medicine alarm"}[kind],
                   "Acknowledge it to stop the ringing." if kind != "alert" else "Reminders and Pronote news will arrive like this.", kind)
         return print(f"test {kind} sent")
     k = key()

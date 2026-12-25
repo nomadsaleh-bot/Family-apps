@@ -13,7 +13,7 @@ on:
       test:
         description: "Send a test"
         type: choice
-        options: [none, alert, alarm, medicine]
+        options: [none, alert, ring, alarm, medicine]
         default: none
       test_to:
         description: "Test goes to"

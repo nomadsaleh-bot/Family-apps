@@ -5,7 +5,8 @@ Keys come from the environment (GitHub secrets in the workflows), never from the
   PUSHOVER_USER_NOMAD       each person's user key (NOMAD, SOLEIMAN, RASHEED)
 
 Kinds:
-  alert     normal notification
+  alert     normal notification (default sound, one beep)
+  ring      one long ring (persistent sound, high priority), nothing to tap
   alarm     emergency priority with the long "persistent" ringing sound: rings (also on a silent iPhone once critical alerts
             are on) and repeats every 30 s until acknowledged, for 10 minutes
   medicine  like alarm, repeats for 25 minutes (Pushover stops after 50 repeats); the reminders runner checks the receipt and rings the parent if nobody tapped
@@ -18,6 +19,7 @@ API = "https://api.pushover.net/1"
 PEOPLE = ("nomad", "soleiman", "rasheed")
 KINDS = {
     "alert": {"priority": 0},
+    "ring": {"priority": 1, "sound": "persistent"},
     "alarm": {"priority": 2, "retry": 30, "expire": 600, "sound": "persistent"},
     "medicine": {"priority": 2, "retry": 30, "expire": 1500, "sound": "persistent"},
 }
