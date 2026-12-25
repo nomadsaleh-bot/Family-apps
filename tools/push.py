@@ -6,8 +6,9 @@ Keys come from the environment (GitHub secrets in the workflows), never from the
 
 Kinds:
   alert     normal notification
-  alarm     emergency priority: rings (also on a silent iPhone once critical alerts are on) and repeats until tapped, for 10 minutes
-  medicine  like alarm, repeats for 1 hour; the reminders runner checks the receipt and rings the parent if nobody tapped
+  alarm     emergency priority with the long "persistent" ringing sound: rings (also on a silent iPhone once critical alerts
+            are on) and repeats every 30 s until acknowledged, for 10 minutes
+  medicine  like alarm, repeats for 25 minutes (Pushover stops after 50 repeats); the reminders runner checks the receipt and rings the parent if nobody tapped
 
 Nothing here prints message text: the repository's logs are public.
 """
@@ -17,8 +18,8 @@ API = "https://api.pushover.net/1"
 PEOPLE = ("nomad", "soleiman", "rasheed")
 KINDS = {
     "alert": {"priority": 0},
-    "alarm": {"priority": 2, "retry": 60, "expire": 600},
-    "medicine": {"priority": 2, "retry": 60, "expire": 3600},
+    "alarm": {"priority": 2, "retry": 30, "expire": 600, "sound": "persistent"},
+    "medicine": {"priority": 2, "retry": 30, "expire": 1500, "sound": "persistent"},
 }
 
 
@@ -45,7 +46,7 @@ def _post(path, fields):
     raise RuntimeError("Pushover could not be reached")
 
 
-def send(person, title, message, kind="alert", url=None, url_title=None, tag=None):
+def send(person, title, message, kind="alert", url=None, url_title=None, tag=None, sound=None):
     """Send to one person. Returns the receipt id for alarm/medicine, else None."""
     if not ready(person):
         raise RuntimeError(f"No Pushover key for {person}")
@@ -55,6 +56,8 @@ def send(person, title, message, kind="alert", url=None, url_title=None, tag=Non
         f["url"], f["url_title"] = url[:512], (url_title or "Open")[:100]
     if tag:
         f["tags"] = tag
+    if sound:
+        f["sound"] = sound
     return _post("/messages.json", f).get("receipt")
 
 

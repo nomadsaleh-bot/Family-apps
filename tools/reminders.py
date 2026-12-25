@@ -17,7 +17,7 @@ Change the list (any Claude chat; needs FAMILY_APP_PASSWORD from the private sec
 
 Options: --to a,b   --kind alert|alarm|medicine   --at "YYYY-MM-DD HH:MM" (one time)   --times HH:MM,HH:MM
          --days sun,mon,... (default every day)   --dates YYYY-MM-DD,...   --from / --until YYYY-MM-DD
-         --title   --text   --url   --escalate-to nomad --after 15 (medicine: default nomad after 15 min)
+         --title   --text   --url   --sound (Pushover sound name; alarms default to the long "persistent")   --escalate-to nomad --after 15 (medicine: default nomad after 15 min)
 
 Workflow only:
   python3 tools/reminders.py run [--window 15]          send what is due from now to now+window (sleeps until each exact minute)
@@ -146,7 +146,7 @@ def deliver(r, loc):
     rec = []
     for p in r["to"]:
         try:
-            rid = push.send(p, title, text, kind, url=r.get("url") or APP, url_title="Open Nomad" if not r.get("url") else "Open")
+            rid = push.send(p, title, text, kind, url=r.get("url") or APP, url_title="Open Nomad" if not r.get("url") else "Open", sound=r.get("sound"))
             rec.append((p, rid))
         except Exception as e:
             print(f"send failed: {e}")
@@ -211,7 +211,7 @@ def parse_args(argv):
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("cmd")
     ap.add_argument("rest", nargs="*")
-    for o in ("to", "kind", "at", "times", "days", "dates", "from", "until", "title", "text", "url", "escalate-to", "after", "window"):
+    for o in ("to", "kind", "at", "times", "days", "dates", "from", "until", "title", "text", "url", "sound", "escalate-to", "after", "window"):
         ap.add_argument("--" + o)
     for f in ("no-push", "clear-until", "clear-from", "all"):
         ap.add_argument("--" + f, action="store_true")
@@ -247,7 +247,7 @@ def apply(r, a):
         r.pop("until", None)
     if a.clear_from:
         r.pop("from", None)
-    for f in ("title", "text", "url"):
+    for f in ("title", "text", "url", "sound"):
         v = getattr(a, f)
         if v is not None:
             r[f] = v
@@ -297,7 +297,7 @@ def main(argv):
         who = a.rest[0] if a.rest else "nomad"
         kind = a.rest[1] if len(a.rest) > 1 else "alert"
         push.send(who, {"alert": "Nomad alerts are working ✅", "alarm": "⏰ Test alarm", "medicine": "💊 Test medicine alarm"}[kind],
-                  "Tap OK to stop it." if kind != "alert" else "Reminders and Pronote news will arrive like this.", kind)
+                  "Acknowledge it to stop the ringing." if kind != "alert" else "Reminders and Pronote news will arrive like this.", kind)
         return print(f"test {kind} sent")
     k = key()
     items = load(k)
