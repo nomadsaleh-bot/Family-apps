@@ -17,7 +17,10 @@ Change the list (any Claude chat; needs FAMILY_APP_PASSWORD from the private sec
 
 Options: --to a,b   --kind alert|ring|alarm|medicine   --at "YYYY-MM-DD HH:MM" (one time)   --times HH:MM,HH:MM
          --days sun,mon,... (default every day)   --dates YYYY-MM-DD,...   --from / --until YYYY-MM-DD
-         --title   --text   --url   --sound (Pushover sound name; alarms default to the long "persistent")   --escalate-to nomad --after 15 (medicine: default nomad after 15 min)
+         --title   --text   --url   --sound (Pushover sound name; alarms default to the long "persistent")   --escalate-to nomad --after 15 --escalate-kind alert|alarm   --cc-kind alert|alarm|none
+         A boy's medicine is always an alarm on his phone; by default the parent gets a one-beep note at the same time (cc)
+         and a one-beep note if the boy hasn't acknowledged after 15 min. If the parent asks for an alarm for himself too:
+         --cc-kind alarm --escalate-kind alarm
 
 Workflow only:
   python3 tools/reminders.py run [--window 15]          send what is due from now to now+window (sleeps until each exact minute)
@@ -150,6 +153,13 @@ def deliver(r, loc):
             rec.append((p, rid))
         except Exception as e:
             print(f"send failed: {e}")
+    cc = r.get("cc") or {}
+    if cc.get("to") and cc.get("kind", "alert") != "none" and cc["to"] not in r["to"]:
+        who = " and ".join(p.capitalize() for p in r["to"])
+        try:
+            push.send(cc["to"], f"{title} · {who}", f"{who}'s time: {text}", cc.get("kind", "alert"))
+        except Exception as e:
+            print(f"copy failed: {e}")
     return rec
 
 
@@ -165,7 +175,7 @@ def escalate(r, loc, rec):
         print(f"receipt check failed: {type(e).__name__}")
     who = " and ".join(p.capitalize() for p, _ in rec)
     title = r.get("title") or TITLE[r.get("kind", "alert")]
-    push.send(to, f"⚠️ No answer from {who}", f"{who} hasn't tapped OK on \"{title}\" ({fmt(loc)}).", "alarm")
+    push.send(to, f"⚠️ No answer from {who}", f"{who} hasn't acknowledged \"{title}\" ({fmt(loc)}).", esc.get("kind", "alert"))
     return 1
 
 
@@ -211,7 +221,7 @@ def parse_args(argv):
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("cmd")
     ap.add_argument("rest", nargs="*")
-    for o in ("to", "kind", "at", "times", "days", "dates", "from", "until", "title", "text", "url", "sound", "escalate-to", "after", "window"):
+    for o in ("to", "kind", "at", "times", "days", "dates", "from", "until", "title", "text", "url", "sound", "escalate-to", "escalate-kind", "after", "cc-kind", "window"):
         ap.add_argument("--" + o)
     for f in ("no-push", "clear-until", "clear-from", "all"):
         ap.add_argument("--" + f, action="store_true")
@@ -251,11 +261,17 @@ def apply(r, a):
         v = getattr(a, f)
         if v is not None:
             r[f] = v
-    if a.escalate_to or a.after:
-        r["escalate"] = {"to": (a.escalate_to or (r.get("escalate") or {}).get("to") or "nomad").lower(),
-                         "after": int(a.after or (r.get("escalate") or {}).get("after") or 15)}
-    if r.get("kind") == "medicine" and "escalate" not in r and "nomad" not in r.get("to", []):
-        r["escalate"] = {"to": "nomad", "after": 15}
+    kid_med = r.get("kind") == "medicine" and "nomad" not in r.get("to", [])
+    if kid_med and "escalate" not in r:
+        r["escalate"] = {"to": "nomad", "after": 15, "kind": "alert"}
+    if kid_med and "cc" not in r:
+        r["cc"] = {"to": "nomad", "kind": "alert"}  # parent's rule: he gets a one-beep note at the same time, unless he asks for an alarm
+    if a.escalate_to or a.after or a.escalate_kind:
+        e = r.get("escalate") or {}
+        r["escalate"] = {"to": (a.escalate_to or e.get("to") or "nomad").lower(), "after": int(a.after or e.get("after") or 15),
+                         "kind": a.escalate_kind or e.get("kind") or "alert"}
+    if a.cc_kind:
+        r["cc"] = {"to": (r.get("cc") or {}).get("to", "nomad"), "kind": a.cc_kind}
     if not r.get("to"):
         sys.exit("Say who it is for: --to nomad|soleiman|rasheed")
     if not r.get("at") and not r.get("times"):
@@ -285,7 +301,8 @@ def show(r, now):
            ("daily" if (r.get("days") or DAYS) == DAYS else ",".join(r["days"])))
     lim = " ".join(x for x in (r.get("from") and f"from {r['from']}", r.get("until") and f"until {r['until']}") if x)
     st = "PAUSED" if r.get("paused") else (f"next {fmt(nt)}" if nt else "finished")
-    esc = f" · rings {r['escalate']['to']} after {r['escalate']['after']} min" if r.get("escalate") else ""
+    esc = (f" · copy to {r['cc']['to']} ({r['cc'].get('kind','alert')})" if r.get("cc") else "") + \
+          (f" · {r['escalate']['to']} told ({r['escalate'].get('kind','alert')}) if no answer after {r['escalate']['after']} min" if r.get("escalate") else "")
     print(f"{r['id']}  {r.get('kind','alert'):8} → {','.join(r['to']):16} {when} {lim}  [{st}]{esc}\n    {r.get('title') or TITLE[r.get('kind','alert')]} · {r.get('text','')}")
 
 
