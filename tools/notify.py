@@ -103,6 +103,9 @@ def main():
         print(f"Seeded {len(its)} items, no alert on the first run.")
         return
     print(f"New items: {len(new)}")
+    if os.path.exists(os.path.join(ROOT, "data", "notify.paused")):
+        print("alerts paused")
+        return
     if new and (t or push.ready("nomad")):
         head = "New on Pronote" if len(new) == 1 else f"{len(new)} new things on Pronote"
         try:
