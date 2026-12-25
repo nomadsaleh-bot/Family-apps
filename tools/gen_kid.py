@@ -179,9 +179,10 @@ updLine(document.getElementById('upd'), "__UPDATED__", "__UPDATED_ISO__");
 const fbs = DATA.football.slice().sort((a, b) => ((a.dayNum - now.getDay() + 7) % 7) - ((b.dayNum - now.getDay() + 7) % 7));
 $('fweek').innerHTML = ['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${DATA.football.some(f => f.dayNum === i) ? ' on' : ''}${i === now.getDay() ? ' today' : ''}" aria-label="${DN[i]}">${l}</div>`).join('');
 // one-date changes sent by the club replace that day's usual training
-// club events: matches are added; "off" ranges cancel training on those days
+// club events: matches are added; matches and "off" ranges cancel the usual training on those days
 const evs = DATA.fbEvents || [];
-const offOn = d => evs.some(e => e.type === 'off' && e.from <= d && e.to >= d);
+// a match day or a club break means no usual training that day (parent's rule)
+const offOn = d => evs.some(e => (e.type === 'off' || e.type === 'match') && e.from <= d && e.to >= d);
 const fbFor = d => { const c = (DATA.fbChanges || []).find(x => x.date === d); return c || (offOn(d) ? null : DATA.football.find(x => x.dayNum === U(d).getUTCDay())); };
 const dspan = e => e.from === e.to ? fmt(e.from) : `${fmt(e.from)} – ${fmt(e.to)}`;
 const chg = (DATA.fbChanges || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));

@@ -248,7 +248,7 @@ const r1 = v => v == null ? null : Math.round(v * 10) / 10;
 // Football on a date: a one-date change from the club replaces that kid's usual training that day.
 const fbOn = d => { const ch = (D.footballChanges || []).filter(c => c.date === d), ev = (D.footballEvents || []).filter(e => e.from <= d && e.to >= d), out = ch.map(c => ({ ...c, changed: true }));
   ev.forEach(e => out.push({ kid: e.kid, match: e.type === 'match', off: e.type === 'off', title: e.title, when: e.when }));
-  D.football.filter(f => f.dayNum === U(d).getUTCDay() && !ch.some(c => c.kid === f.kid) && !ev.some(e => e.type === 'off' && e.kid === f.kid)).forEach(f => out.push(f)); return out; };
+  D.football.filter(f => f.dayNum === U(d).getUTCDay() && !ch.some(c => c.kid === f.kid) && !ev.some(e => e.kid === f.kid)).forEach(f => out.push(f)); return out; };
 const fbLabel = f => f.match ? `🏆 ${f.title}${f.when ? ' · ' + f.when : ' · time not given yet'}` : f.off ? `🚫 ${f.title}` : `${f.changed ? '⚠️ changed · ' : ''}⚽ ${f.gather ? 'be there ' + f.gather : f.start} · ${f.place}${f.changed && f.note ? ' · ' + f.note : ''}`;
 function summary(kid) {
   const g = D.grades.filter(x => x.kid === kid && x.score20 != null);

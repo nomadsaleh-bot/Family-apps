@@ -33,8 +33,8 @@ def build(kid, today):
         # One-date changes from the club replace the usual session that day.
         for c in [x for x in D["football_changes"] if x["kid"] == kid and dt.date.fromisoformat(x["date"]).isoweekday() % 7 == f["dayNum"]]:
             body.append(f"EXDATE;TZID=Africa/Cairo:{d8(c['date'])}T{hm(start)}")
-        # Club breaks cancel every usual session inside the range.
-        for e in [x for x in D["football_events"] if x["kid"] == kid and x["type"] == "off"]:
+        # Club breaks and match days cancel the usual sessions on those days (no training on a match day).
+        for e in [x for x in D["football_events"] if x["kid"] == kid and x["type"] in ("off", "match")]:
             d = dt.date.fromisoformat(e["from"])
             while d <= dt.date.fromisoformat(e["to"]):
                 if d.isoweekday() % 7 == f["dayNum"]:
