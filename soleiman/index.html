@@ -116,7 +116,7 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
   <div class="pill">💊 <b>Medicine tip:</b> start an event's name with 💊 (like "💊 Vitamin D") and your phone rings a real alarm at that time.</div>
   <h2 id="calendar">🗓️ School calendar <small>exams &amp; holidays</small></h2>
   <div id="cal"></div>
-  <footer>School info from Pronote, updated Fri 25 Dec, 1:27 PM. Files open in Pronote: log in with your own account.</footer>
+  <footer>School info from Pronote, updated Fri 25 Dec, 1:32 PM. Files open in Pronote: log in with your own account.</footer>
 </main>
 <script>
 {
@@ -171,14 +171,15 @@ $('res').innerHTML = DATA.resources.length ? DATA.resources.map(r => {
 const updLine = (el, label, iso) => { if (!el) return; const t = iso ? new Date(iso) : null, h = t && !isNaN(t) ? (Date.now() - t) / 36e5 : null;
   const ago = h == null ? '' : h < 1 ? ' · ' + Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? ' · ' + Math.round(h) + ' h ago' : ' · ' + Math.round(h / 24) + ' days ago';
   el.innerHTML = '<i></i>'; el.append('Updated from Pronote · ' + (h != null && h < 144 ? label.replace(/ \d+ \w+,/, '') : label) + ago); el.classList.toggle('old', h != null && h > 24); };
-updLine(document.getElementById('upd'), "Fri 25 Dec, 1:27 PM", "2026-12-25T11:27:37Z");
+updLine(document.getElementById('upd'), "Fri 25 Dec, 1:32 PM", "2026-12-25T11:32:36Z");
 // football
 const fbs = DATA.football.slice().sort((a, b) => ((a.dayNum - now.getDay() + 7) % 7) - ((b.dayNum - now.getDay() + 7) % 7));
 $('fweek').innerHTML = ['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${DATA.football.some(f => f.dayNum === i) ? ' on' : ''}${i === now.getDay() ? ' today' : ''}" aria-label="${DN[i]}">${l}</div>`).join('');
 // one-date changes sent by the club replace that day's usual training
-// club events: matches are added; "off" ranges cancel training on those days
+// club events: matches are added; matches and "off" ranges cancel the usual training on those days
 const evs = DATA.fbEvents || [];
-const offOn = d => evs.some(e => e.type === 'off' && e.from <= d && e.to >= d);
+// a match day or a club break means no usual training that day (parent's rule)
+const offOn = d => evs.some(e => (e.type === 'off' || e.type === 'match') && e.from <= d && e.to >= d);
 const fbFor = d => { const c = (DATA.fbChanges || []).find(x => x.date === d); return c || (offOn(d) ? null : DATA.football.find(x => x.dayNum === U(d).getUTCDay())); };
 const dspan = e => e.from === e.to ? fmt(e.from) : `${fmt(e.from)} – ${fmt(e.to)}`;
 const chg = (DATA.fbChanges || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
