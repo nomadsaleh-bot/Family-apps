@@ -20,6 +20,10 @@ on:
         type: choice
         options: [nomad, soleiman, rasheed]
         default: nomad
+      test_sound:
+        description: "Sound sample (Pushover sound name, or default)"
+        type: string
+        default: default
 permissions:
   contents: write
 jobs:
@@ -41,7 +45,11 @@ jobs:
         run: pip install --quiet cryptography
       - name: Test
         if: ${{ inputs.test && inputs.test != 'none' }}
-        run: python tools/reminders.py test "${{ inputs.test_to }}" "${{ inputs.test }}"
+        env:
+          TO: ${{ inputs.test_to }}
+          KIND: ${{ inputs.test }}
+          SOUND: ${{ inputs.test_sound }}
+        run: python tools/reminders.py test "$TO" "$KIND" "${SOUND:-default}"
       - name: Send what is due
         run: |
           git config user.name "github-actions[bot]"

@@ -296,6 +296,10 @@ def main(argv):
     if a.cmd == "test":
         who = a.rest[0] if a.rest else "nomad"
         kind = a.rest[1] if len(a.rest) > 1 else "alert"
+        snd = a.rest[2] if len(a.rest) > 2 and a.rest[2] != "default" else None
+        if snd:
+            push.send(who, f"🔊 Sound sample: {snd}", "Tell Claude if you want this one for alarms.", "alert", sound=snd)
+            return print("sound sample sent")
         push.send(who, {"alert": "Nomad alerts are working ✅", "alarm": "⏰ Test alarm", "medicine": "💊 Test medicine alarm"}[kind],
                   "Acknowledge it to stop the ringing." if kind != "alert" else "Reminders and Pronote news will arrive like this.", kind)
         return print(f"test {kind} sent")
