@@ -19,6 +19,7 @@ salt = base64.b64decode(os.environ.get("FAMILY_APP_SALT") or cur["salt"])
 data = {k: json.load(open(os.path.join(src, k + ".json"))) for k in ["grades", "homework", "timetable", "carnet", "agenda", "football", "resources"]}
 fc = os.path.join(src, "football_changes.json")
 data["footballChanges"] = json.load(open(fc)) if os.path.exists(fc) else json.load(open(os.path.join(ROOT, "data", "football_changes.json")))
+data["footballEvents"] = json.load(open(os.path.join(ROOT, "data", "football_events.json")))
 data["updatedIso"] = os.environ.get("FAMILY_APP_UPDATED_ISO", "")
 data["updated"] = os.environ.get("FAMILY_APP_UPDATED", dt.datetime.now().strftime("%a %-d %b %Y"))
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=600000).derive(pw)

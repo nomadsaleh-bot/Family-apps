@@ -1,0 +1,5 @@
+[
+ {"kid": "Soleiman", "type": "match", "from": "2026-12-30", "to": "2026-12-30", "title": "Last match of the first round", "when": null},
+ {"kid": "Soleiman", "type": "match", "from": "2027-01-01", "to": "2027-01-01", "title": "Friendly match", "when": "evening"},
+ {"kid": "Soleiman", "type": "off", "from": "2027-01-02", "to": "2027-01-07", "title": "No training (club break)", "when": null}
+]

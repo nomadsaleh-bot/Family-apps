@@ -1,7 +1,7 @@
 """Build calendar.ics per boy (school + football), served by GitHub Pages for calendar subscriptions."""
 import json, os, hashlib, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"))) for k in ["homework", "agenda", "football", "football_changes"]}
+D = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"))) for k in ["homework", "agenda", "football", "football_changes", "football_events"]}
 SUBJ = {"MATHEMATIQUES": "Maths", "FRANCAIS": "Français", "ANGLAIS": "English", "ESPAGNOL": "Espagnol", "HISTOIRE-GEOGRAPHIE": "Histoire-Géo",
         "PHYSIQUE-CHIMIE": "Physique-Chimie", "SVT": "SVT", "TECHNOLOGIE": "Technologie", "EPS": "Sport", "ARTS PLASTIQUES": "Arts plastiques",
         "EDUCATION MUSICALE": "Musique", "ARABE PN": "Arabe", "RELIGION PN": "Religion", "MATIERE SOCIALE PN": "Études sociales"}
@@ -33,6 +33,13 @@ def build(kid, today):
         # One-date changes from the club replace the usual session that day.
         for c in [x for x in D["football_changes"] if x["kid"] == kid and dt.date.fromisoformat(x["date"]).isoweekday() % 7 == f["dayNum"]]:
             body.append(f"EXDATE;TZID=Africa/Cairo:{d8(c['date'])}T{hm(start)}")
+        # Club breaks cancel every usual session inside the range.
+        for e in [x for x in D["football_events"] if x["kid"] == kid and x["type"] == "off"]:
+            d = dt.date.fromisoformat(e["from"])
+            while d <= dt.date.fromisoformat(e["to"]):
+                if d.isoweekday() % 7 == f["dayNum"]:
+                    body.append(f"EXDATE;TZID=Africa/Cairo:{d:%Y%m%d}T{hm(start)}")
+                d += dt.timedelta(days=1)
         body += [f"RRULE:FREQ=WEEKLY;BYDAY={DAYS[f['dayNum']]}", f"SUMMARY:{esc('⚽ Football · ' + f['place'])}", f"LOCATION:{esc(f['place'])}", f"DESCRIPTION:{esc(desc)}"]
         ev(L, uid=uid(kid, "fb", f["dayNum"]), body=body)
     for c in [x for x in D["football_changes"] if x["kid"] == kid]:
@@ -42,6 +49,13 @@ def build(kid, today):
         desc = (f"Be there {t12(c['gather'])}, training starts {t12(c['start'])}" if c["gather"] else f"Training {t12(c['start'])}") + (f" until {t12(c['end'])}" if c["end"] else "") + (f". {c['note']}" if c.get("note") else "")
         body += [f"SUMMARY:{esc('⚽ Football (changed) · ' + c['place'])}", f"LOCATION:{esc(c['place'])}", f"DESCRIPTION:{esc(desc)}"]
         ev(L, uid=uid(kid, "fbx", c["date"]), body=body)
+    for e in [x for x in D["football_events"] if x["kid"] == kid]:
+        end = dt.date.fromisoformat(e["to"]) + dt.timedelta(days=1)
+        title = ("🏆 " if e["type"] == "match" else "🚫 ") + e["title"] + (f" ({e['when']})" if e.get("when") else "")
+        body = [f"DTSTART;VALUE=DATE:{d8(e['from'])}", f"DTEND;VALUE=DATE:{end:%Y%m%d}", f"SUMMARY:{esc(title)}", "TRANSP:TRANSPARENT"]
+        if e["type"] == "match" and not e.get("when"):
+            body.append(f"DESCRIPTION:{esc('Time not given yet')}")
+        ev(L, uid=uid(kid, "fbe", e["type"], e["from"]), body=body)
     for h in [x for x in D["homework"] if x["kid"] == kid]:
         n = SUBJ.get(h["subject"], h["subject"]); due = dt.date.fromisoformat(h["due"])
         title = f"📝 {n} test" if h["test"] else f"📚 {n} homework due"

@@ -246,8 +246,10 @@ const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const r1 = v => v == null ? null : Math.round(v * 10) / 10;
 
 // Football on a date: a one-date change from the club replaces that kid's usual training that day.
-const fbOn = d => { const ch = (D.footballChanges || []).filter(c => c.date === d), out = ch.map(c => ({ ...c, changed: true }));
-  D.football.filter(f => f.dayNum === U(d).getUTCDay() && !ch.some(c => c.kid === f.kid)).forEach(f => out.push(f)); return out; };
+const fbOn = d => { const ch = (D.footballChanges || []).filter(c => c.date === d), ev = (D.footballEvents || []).filter(e => e.from <= d && e.to >= d), out = ch.map(c => ({ ...c, changed: true }));
+  ev.forEach(e => out.push({ kid: e.kid, match: e.type === 'match', off: e.type === 'off', title: e.title, when: e.when }));
+  D.football.filter(f => f.dayNum === U(d).getUTCDay() && !ch.some(c => c.kid === f.kid) && !ev.some(e => e.type === 'off' && e.kid === f.kid)).forEach(f => out.push(f)); return out; };
+const fbLabel = f => f.match ? `🏆 ${f.title}${f.when ? ' · ' + f.when : ' · time not given yet'}` : f.off ? `🚫 ${f.title}` : `${f.changed ? '⚠️ changed · ' : ''}⚽ ${f.gather ? 'be there ' + f.gather : f.start} · ${f.place}${f.changed && f.note ? ' · ' + f.note : ''}`;
 function summary(kid) {
   const g = D.grades.filter(x => x.kid === kid && x.score20 != null);
   return { avg: r1(mean(g.map(x => x.score20))), cls: r1(mean(g.filter(x => x.classAvg20 != null).map(x => x.classAvg20))),
@@ -257,7 +259,7 @@ function nextFor(kid) {
   const out = [];
   D.homework.filter(h => h.kid === kid && h.due >= today).forEach(h => out.push([h.due, h.test ? 0 : 2, `${h.test ? 'Test' : 'Homework'} · ${sj(h.subject)[1]}`]));
   D.agenda.filter(a => a.who === kid && a.start >= today && exam(a)).forEach(a => out.push([a.start, 0, a.title + (a.time ? ' · ' + a.time : '')]));
-  for (let i = 0; i < 7; i++) { const d = add(today, i), f = fbOn(d).find(x => x.kid === kid); if (f) { out.push([d, 1, `⚽ ${f.changed ? 'CHANGED, ' : ''}${f.gather ? 'be there ' + f.gather : f.start} · ${f.place}`]); break; } }
+  for (let i = 0; i < 7; i++) { const d = add(today, i), f = fbOn(d).find(x => x.kid === kid && !x.off); if (f) { out.push([d, f.match ? 0 : 1, fbLabel(f)]); break; } }
   return out.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]).slice(0, 2).map(x => `${rel(x[0])}: ${x[2]}`);
 }
 
@@ -273,7 +275,7 @@ function familyView() {
     if (hol) ch.push(['0', 'k-b', '', '🏖️ ' + (hol.start === d ? hol.title : 'Holiday')]);
     D.agenda.filter(a => a.start === d && exam(a)).forEach(a => ch.push([a.time || '1', 'ex ' + KC[a.who], a.who + ' · ', '📝 ' + a.title.replace(/É?preuves? communes? 3e(me)? /i, 'Exam: ') + (a.time ? ' ' + a.time : '')]));
     D.homework.filter(x => x.due === d).forEach(x => ch.push(['2', (x.test ? 'ex ' : '') + KC[x.kid], x.kid + ' · ', sj(x.subject)[0] + ' ' + sj(x.subject)[1] + (x.test ? ' test' : ' due')]));
-    fbOn(d).forEach(f => ch.push([f.gather || f.start, KC[f.kid], f.kid + ' · ', (f.changed ? '⚠️⚽ changed: ' : '⚽ ') + (f.gather || f.start) + ' ' + f.place.split(' →')[0].replace(' School', '').replace(' Club', '')]));
+    fbOn(d).forEach(f => ch.push([f.gather || f.start || '3', KC[f.kid], f.kid + ' · ', f.match || f.off ? fbLabel(f) : (f.changed ? '⚠️⚽ changed: ' : '⚽ ') + (f.gather || f.start) + ' ' + f.place.split(' →')[0].replace(' School', '').replace(' Club', '')]));
     ch.sort((a, b) => a[0].localeCompare(b[0]));
     h += `<div class="day${i === 0 ? ' today' : ''}${hol ? ' off' : ''}"><div class="dn">${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DN[dw]}</div><div class="dd">${U(d).getUTCDate()} ${MO[U(d).getUTCMonth()]}</div>${ch.length ? ch.map(c => `<span class="chip ${c[1]}"><b>${esc(c[2])}</b>${esc(T(c[3]))}</span>`).join('') : '<span class="empty" style="padding:0;text-align:left">Free day</span>'}</div>`;
   }
@@ -304,7 +306,8 @@ function kidView(k) {
   h += `<div class="grid2"><div><h2>🕗 School day <small>${tt.length ? fmt(tt[0].date) : ''}</small></h2>` + tt.map(r => { const [i, n, c] = sj(r.subject); return `<div class="slot${r.status ? ' off' : ''}"><div class="t">${T(r.start)}<br>${T(r.end)}</div><div class="ico" style="--sc:${c}">${i}</div><div><b>${esc(n)}</b>${r.teacher ? `<small>${esc([r.teacher, r.room].filter(Boolean).join(' · '))}</small>` : ''}${r.status ? `<span class="w">⚠ ${r.status === 'Prof absent' ? 'Teacher absent' : r.status === 'Cours annulé' ? 'Class cancelled' : esc(r.status)}</span>` : ''}</div></div>`; }).join('');
   const fb = D.football.filter(f => f.kid === k);
   const fc = (D.footballChanges || []).filter(c => c.kid === k && c.date >= today);
-  h += `</div><div><h2>⚽ Football <small>weekly</small></h2>` + fc.map(c => `<div class="row" style="border-color:var(--k)"><div class="ico" style="--sc:var(--k)">⚠️</div><div class="tx"><b>Changed · ${esc(fmt(c.date))}</b><small>${esc(T((c.gather ? 'be there ' + c.gather + ' · starts ' : '') + c.start + (c.end ? ' – ' + c.end : '')))} · ${esc(c.place)}${c.note ? ' · ' + esc(c.note) : ''}</small></div></div>`).join('') + `<div class="fw">${['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${fb.some(f => f.dayNum === i) ? ' on' : ''}">${l}</div>`).join('')}</div>` + fb.map(f => `<div class="row"><div class="ico" style="--sc:var(--k)">⚽</div><div class="tx"><b>${DN[f.dayNum]} · ${esc(T(f.gather ? 'be there ' + f.gather + ', starts ' + f.start : f.start + (f.end ? ' – ' + f.end : '')))}</b><small>📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}</small></div></div>`).join('');
+  const fe = (D.footballEvents || []).filter(e => e.kid === k && e.to >= today).sort((a, b) => a.from.localeCompare(b.from));
+  h += `</div><div><h2>⚽ Football <small>weekly</small></h2>` + fe.map(e => `<div class="row" style="border-color:var(--k)"><div class="ico" style="--sc:var(--k)">${e.type === 'match' ? '🏆' : '🚫'}</div><div class="tx"><b>${esc(e.title)}</b><small>${esc(e.from === e.to ? fmt(e.from) : fmt(e.from) + ' – ' + fmt(e.to))}${e.type === 'match' ? ' · ' + esc(e.when || 'time not given yet') : ''}</small></div></div>`).join('') + fc.map(c => `<div class="row" style="border-color:var(--k)"><div class="ico" style="--sc:var(--k)">⚠️</div><div class="tx"><b>Changed · ${esc(fmt(c.date))}</b><small>${esc(T((c.gather ? 'be there ' + c.gather + ' · starts ' : '') + c.start + (c.end ? ' – ' + c.end : '')))} · ${esc(c.place)}${c.note ? ' · ' + esc(c.note) : ''}</small></div></div>`).join('') + `<div class="fw">${['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${fb.some(f => f.dayNum === i) ? ' on' : ''}">${l}</div>`).join('')}</div>` + fb.map(f => `<div class="row"><div class="ico" style="--sc:var(--k)">⚽</div><div class="tx"><b>${DN[f.dayNum]} · ${esc(T(f.gather ? 'be there ' + f.gather + ', starts ' + f.start : f.start + (f.end ? ' – ' + f.end : '')))}</b><small>📍 ${esc(f.place)}${f.kit ? ' · 👕 ' + esc(f.kit) : ''}</small></div></div>`).join('');
   const cn = D.carnet.filter(c => c.kid === k && !/absence|retard/i.test(c.type));
   h += `<h2>🗂️ Behaviour notes</h2>` + (cn.length ? cn.map(c => `<div class="row"><span class="dot" style="--t:${c.action ? 'var(--bad)' : /justifi/.test(c.type) ? 'var(--ok)' : 'var(--warn)'}"></span><div class="tx">${esc(c.type)}${c.detail ? ' · ' + esc(T(c.detail.replace(/(\d{1,2})h(\d{2})/g, '$1:$2'))) : ''}</div><small>${fmt(c.date)}</small></div>`).join('') : '<div class="card empty">No behaviour notes 👍</div>');
   const rs = D.resources.filter(r => r.kid === k);
@@ -335,7 +338,7 @@ function calEvents() {
   });
   PH.forEach(([d, n]) => put(d, { l: 'eg', t: '🇪🇬 ' + n }));
   D.homework.forEach(h => put(h.due, { l: h.kid, x: h.test, t: `${sj(h.subject)[0]} ${sj(h.subject)[1]} ${h.test ? 'test' : 'homework due'}` }));
-  for (let d = Y0; d <= Y1; d = add(d, 1)) fbOn(d).forEach(f => put(d, { l: 'fb', who: f.kid, t: `⚽ ${f.kid} · ${f.changed ? 'CHANGED: ' : ''}${f.gather ? 'be there ' + f.gather : f.start} · ${f.place}${f.changed && f.note ? ' · ' + f.note : ''}` }));
+  for (let d = Y0; d <= Y1; d = add(d, 1)) fbOn(d).forEach(f => put(d, { l: 'fb', who: f.kid, x: f.match, t: `${f.kid} · ${fbLabel(f)}` }));
   return E;
 }
 function calView() {
