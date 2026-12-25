@@ -19,8 +19,8 @@ Options: --to a,b   --kind alert|ring|alarm|medicine   --at "YYYY-MM-DD HH:MM" (
          --days sun,mon,... (default every day)   --dates YYYY-MM-DD,...   --from / --until YYYY-MM-DD
          --title   --text   --url   --sound (Pushover sound name; alarms default to the long "persistent")   --escalate-to nomad --after 15 --escalate-kind alert|alarm   --cc-kind alert|alarm|none
          A boy's medicine is always an alarm on his phone; by default the parent gets a one-beep note at the same time (cc)
-         and a one-beep note if the boy hasn't acknowledged after 15 min. If the parent asks for an alarm for himself too:
-         --cc-kind alarm --escalate-kind alarm
+         and an ALARM if the boy hasn't acknowledged after 15 min (so he can call him). If the parent asks for an alarm at medicine time too:
+         --cc-kind alarm
 
 Workflow only:
   python3 tools/reminders.py run [--window 15]          send what is due from now to now+window (sleeps until each exact minute)
@@ -175,7 +175,7 @@ def escalate(r, loc, rec):
         print(f"receipt check failed: {type(e).__name__}")
     who = " and ".join(p.capitalize() for p, _ in rec)
     title = r.get("title") or TITLE[r.get("kind", "alert")]
-    push.send(to, f"⚠️ No answer from {who}", f"{who} hasn't acknowledged \"{title}\" ({fmt(loc)}).", esc.get("kind", "alert"))
+    push.send(to, f"⚠️ No answer from {who}", f"{who} hasn't acknowledged \"{title}\" ({fmt(loc)}).", esc.get("kind", "alarm"))
     return 1
 
 
@@ -263,13 +263,13 @@ def apply(r, a):
             r[f] = v
     kid_med = r.get("kind") == "medicine" and "nomad" not in r.get("to", [])
     if kid_med and "escalate" not in r:
-        r["escalate"] = {"to": "nomad", "after": 15, "kind": "alert"}
+        r["escalate"] = {"to": "nomad", "after": 15, "kind": "alarm"}
     if kid_med and "cc" not in r:
         r["cc"] = {"to": "nomad", "kind": "alert"}  # parent's rule: he gets a one-beep note at the same time, unless he asks for an alarm
     if a.escalate_to or a.after or a.escalate_kind:
         e = r.get("escalate") or {}
         r["escalate"] = {"to": (a.escalate_to or e.get("to") or "nomad").lower(), "after": int(a.after or e.get("after") or 15),
-                         "kind": a.escalate_kind or e.get("kind") or "alert"}
+                         "kind": a.escalate_kind or e.get("kind") or "alarm"}
     if a.cc_kind:
         r["cc"] = {"to": (r.get("cc") or {}).get("to", "nomad"), "kind": a.cc_kind}
     if not r.get("to"):
