@@ -1,0 +1,49 @@
+# Sends reminders and alarms (data/reminders.enc, encrypted) at their exact minute through Pushover.
+# Started every 10 minutes by the outside timer (cron-job.org), and by Claude right after a reminder changes.
+# Each run sends what is due in the next 15 minutes, sleeping until each exact time; overlapping runs never send twice
+# (every send is claimed in data/reminders_sent.json first). GitHub's own schedule below is only a backup: it drops runs.
+# Secrets: NOMAD_PASSWORD, PUSHOVER_TOKEN, PUSHOVER_USER_NOMAD (later PUSHOVER_USER_SOLEIMAN, PUSHOVER_USER_RASHEED).
+# The repository is public: logs print counts only, never the text of a reminder.
+name: Reminders
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test"
+        type: choice
+        options: [none, alert, alarm, medicine]
+        default: none
+      test_to:
+        description: "Test goes to"
+        type: choice
+        options: [nomad, soleiman, rasheed]
+        default: nomad
+permissions:
+  contents: write
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FAMILY_APP_PASSWORD: ${{ secrets.NOMAD_PASSWORD }}
+      PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+      PUSHOVER_USER_NOMAD: ${{ secrets.PUSHOVER_USER_NOMAD }}
+      PUSHOVER_USER_SOLEIMAN: ${{ secrets.PUSHOVER_USER_SOLEIMAN }}
+      PUSHOVER_USER_RASHEED: ${{ secrets.PUSHOVER_USER_RASHEED }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install --quiet cryptography
+      - name: Test
+        if: ${{ inputs.test && inputs.test != 'none' }}
+        run: python tools/reminders.py test "${{ inputs.test_to }}" "${{ inputs.test }}"
+      - name: Send what is due
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/reminders.py run --window 15

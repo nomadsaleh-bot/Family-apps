@@ -1,4 +1,5 @@
-"""Phone alerts for what's new on Pronote, sent through ntfy (https://ntfy.sh) to a private, unguessable topic.
+"""Phone alerts for what's new on Pronote. Sent through Pushover (tools/push.py) once its keys are in the secrets;
+until then through ntfy (https://ntfy.sh) to a private, unguessable topic. ntfy is paused as soon as Pushover is set up.
 
 Usage (in the refresh workflow, after fetch_pronote.py):
   FAMILY_APP_PASSWORD=... python3 tools/notify.py <private-dir>          compare, alert, update data/seen.json
@@ -11,6 +12,8 @@ The repository and its logs are public, so:
   - logs print counts only. Alerts name the boy and the subject, never marks.
 """
 import base64, datetime as dt, hashlib, hmac, json, os, re, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import push
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -39,6 +42,11 @@ def topic(k):
 
 
 def send(t, title, lines):
+    if push.ready("nomad"):
+        push.send("nomad", title, "\n".join(lines), "alert", url=APP, url_title="Open Nomad")
+        return
+    if not t:
+        raise RuntimeError("no alert channel set up")
     body = json.dumps({"topic": t, "title": title, "message": "\n".join(lines), "click": APP, "tags": ["school"]}).encode()
     req = urllib.request.Request("https://ntfy.sh/", data=body, headers={"Content-Type": "application/json"}, method="POST")
     urllib.request.urlopen(req, timeout=20).read()
@@ -80,8 +88,8 @@ def main():
         return
     t = topic(k)
     if sys.argv[1] == "--test":
-        if not t:
-            sys.exit("No alert topic saved yet.")
+        if not t and not push.ready("nomad"):
+            sys.exit("No alert channel set up yet.")
         send(t, "Nomad alerts are working ✅", ["You'll get a message like this when something new shows up on Pronote."])
         print("test alert sent")
         return
@@ -95,7 +103,7 @@ def main():
         print(f"Seeded {len(its)} items, no alert on the first run.")
         return
     print(f"New items: {len(new)}")
-    if new and t:
+    if new and (t or push.ready("nomad")):
         head = "New on Pronote" if len(new) == 1 else f"{len(new)} new things on Pronote"
         try:
             send(t, head, new[:12] + ([f"…and {len(new) - 12} more in Nomad"] if len(new) > 12 else []))

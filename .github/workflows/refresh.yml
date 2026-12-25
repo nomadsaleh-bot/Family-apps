@@ -48,6 +48,8 @@ jobs:
       - name: Phone alert for anything new
         env:
           FAMILY_APP_PASSWORD: ${{ secrets.NOMAD_PASSWORD }}
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER_NOMAD: ${{ secrets.PUSHOVER_USER_NOMAD }}
           TEST_ALERT: ${{ inputs.test_alert }}
         run: |
           python tools/notify.py "$RUNNER_TEMP/private" || echo "alert step failed, refresh goes on"
