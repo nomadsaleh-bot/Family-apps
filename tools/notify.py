@@ -25,6 +25,7 @@ APP = "https://nomadsaleh-bot.github.io/Family-apps/family/"
 SUBJ = {"MATHEMATIQUES": "Maths", "FRANCAIS": "Français", "ANGLAIS": "English", "ESPAGNOL": "Espagnol", "HISTOIRE-GEOGRAPHIE": "Histoire-Géo",
         "PHYSIQUE-CHIMIE": "Physique-Chimie", "SVT": "SVT", "TECHNOLOGIE": "Technologie", "EPS": "Sport", "ARTS PLASTIQUES": "Arts plastiques",
         "EDUCATION MUSICALE": "Musique", "ARABE PN": "Arabe", "RELIGION PN": "Religion", "MATIERE SOCIALE PN": "Études sociales", "DOCUMENTATION": "Documentation"}
+FP_VERSION = 2
 STATUS = {"Prof absent": "teacher absent", "Cours annulé": "class cancelled"}
 
 
@@ -67,7 +68,8 @@ def items(priv):
         s = SUBJ.get(h["subject"], h["subject"].title())
         out.append((f"hw|{h['kid']}|{h['subject']}|{h['due']}|{h['text'][:120]}", f"{'📝' if h['test'] else '📚'} {h['kid']} · {s} {'test' if h['test'] else 'homework'}, due {day(h['due'])}"))
     for g in L("grades"):
-        out.append((f"gr|{g['id']}", f"🎯 {g['kid']} · new mark in {SUBJ.get(g['subject'], g['subject'].title())}"))
+        # Pronote ids change with every login, so a mark is recognised by what it is, not by its id
+        out.append((f"gr|{g['kid']}|{g['date']}|{g['subject']}|{g.get('title')}|{g.get('outOf')}|{g.get('score')}|{g.get('status')}", f"🎯 {g['kid']} · new mark in {SUBJ.get(g['subject'], g['subject'].title())}"))
     for c in L("carnet"):
         if re.search(r"absence|retard", c["type"], re.I):
             continue  # parent's rule: absences and lateness are not his to follow
@@ -95,12 +97,14 @@ def main():
         return
     its = items(sys.argv[1])
     fp = lambda s: hmac.new(k, s.encode(), hashlib.sha256).hexdigest()[:20]
-    first = not os.path.exists(SEEN)
-    seen = set() if first else set(json.load(open(SEEN))["fp"])
+    old = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
+    first = old.get("v") != FP_VERSION  # no file yet, or the way items are recognised changed: re-seed silently
+    seen = set(old.get("fp", []))
     new = [line for f, line in its if fp(f) not in seen]
-    json.dump({"fp": sorted({fp(f) for f, _ in its})}, open(SEEN, "w"))
+    # keep what was seen before too, so an item that drops off Pronote and comes back is not "new" again
+    json.dump({"v": FP_VERSION, "fp": sorted(seen | {fp(f) for f, _ in its}) if not first else sorted({fp(f) for f, _ in its})}, open(SEEN, "w"))
     if first:
-        print(f"Seeded {len(its)} items, no alert on the first run.")
+        print(f"Seeded {len(its)} items, no alert on this run.")
         return
     print(f"New items: {len(new)}")
     if os.path.exists(os.path.join(ROOT, "data", "notify.paused")):
