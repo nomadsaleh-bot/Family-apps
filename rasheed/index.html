@@ -116,7 +116,7 @@ footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
   <div class="pill">💊 <b>Medicine tip:</b> start an event's name with 💊 (like "💊 Vitamin D") and your phone rings a real alarm at that time.</div>
   <h2 id="calendar">🗓️ School calendar <small>exams &amp; holidays</small></h2>
   <div id="cal"></div>
-  <footer>School info from Pronote, updated Sat 26 Dec, 4:03 PM. Files open in Pronote: log in with your own account.</footer>
+  <footer>School info from Pronote, updated Sat 26 Dec, 4:33 PM. Files open in Pronote: log in with your own account.</footer>
 </main>
 <script>
 {
@@ -171,7 +171,7 @@ $('res').innerHTML = DATA.resources.length ? DATA.resources.map(r => {
 const updLine = (el, label, iso) => { if (!el) return; const t = iso ? new Date(iso) : null, h = t && !isNaN(t) ? (Date.now() - t) / 36e5 : null;
   const ago = h == null ? '' : h < 1 ? ' · ' + Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? ' · ' + Math.round(h) + ' h ago' : ' · ' + Math.round(h / 24) + ' days ago';
   el.innerHTML = '<i></i>'; el.append('Updated from Pronote · ' + (h != null && h < 144 ? label.replace(/ \d+ \w+,/, '') : label) + ago); el.classList.toggle('old', h != null && h > 24); };
-updLine(document.getElementById('upd'), "Sat 26 Dec, 4:03 PM", "2026-12-26T14:03:15Z");
+updLine(document.getElementById('upd'), "Sat 26 Dec, 4:33 PM", "2026-12-26T14:33:15Z");
 // football
 const fbs = DATA.football.slice().sort((a, b) => ((a.dayNum - now.getDay() + 7) % 7) - ((b.dayNum - now.getDay() + 7) % 7));
 $('fweek').innerHTML = ['S','M','T','W','T','F','S'].map((l, i) => `<div class="wd${DATA.football.some(f => f.dayNum === i) ? ' on' : ''}${i === now.getDay() ? ' today' : ''}" aria-label="${DN[i]}">${l}</div>`).join('');
