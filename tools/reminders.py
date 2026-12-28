@@ -26,6 +26,10 @@ Workflow only:
   python3 tools/reminders.py run [--window 15]          send what is due from now to now+window (sleeps until each exact minute)
   python3 tools/reminders.py test <person> [kind]       send a test
 
+Football alerts are not in the list: they are worked out on every run from the club schedule (data/football*.json), so a change of
+time, a break or a match day is followed by itself. data/football_alerts.json says who gets them and how many minutes before.
+A match only gets an alert once its entry in data/football_events.json has a "start" (and optionally "gather", "place", "kit").
+
 Logs print counts only, never the text of a reminder.
 """
 import argparse, base64, datetime as dt, hashlib, hmac, json, os, re, secrets, subprocess, sys, time
@@ -94,6 +98,40 @@ def occurrences(r, start, end):
                         out.append(loc)
             d += dt.timedelta(days=1)
     return sorted(out)
+
+
+# ---------- football ----------
+def t12(s):
+    h, m = map(int, s.split(":"))
+    return f"{h % 12 or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+
+
+def football(day):
+    """One-time alerts for the football of one Cairo date, following the same rules as the apps: a one-date change wins,
+    then a match or club break replaces the usual session."""
+    data = lambda n: json.load(open(os.path.join(ROOT, "data", n + ".json")))
+    out, iso = [], day.isoformat()
+    for kid, before in data("football_alerts").items():
+        mine = lambda n: [x for x in data(n) if x["kid"] == kid]
+        events = [e for e in mine("football_events") if e["from"] <= iso <= e["to"]]
+        changes = [c for c in mine("football_changes") if c["date"] == iso]
+        matches = [e for e in events if e["type"] == "match" and e.get("start")]
+        usual = [] if events else [f for f in mine("football") if f["dayNum"] == day.isoweekday() % 7]
+        for f in matches + (changes or usual):
+            match = f.get("type") == "match"
+            there = f.get("gather") or f["start"]
+            at = dt.datetime.fromisoformat(f"{iso}T{there}") - dt.timedelta(minutes=before)
+            lead = f"{before // 60} hour{'s' if before != 60 else ''}" if before % 60 == 0 else f"{before} minutes"
+            text = f"Be there at {t12(there)}" + (f" ({'match' if match else 'practice'} starts at {t12(f['start'])})" if f.get("gather") else "")
+            text += "".join(f"\n{icon} {f[k]}" for icon, k in (("📍", "place"), ("👕", "kit"), ("ℹ️", "note")) if f.get(k))
+            out.append({"id": f"football-{kid.lower()}", "to": [kid.lower()], "kind": "alert", "at": at.strftime("%Y-%m-%dT%H:%M"),
+                        "title": f"{'🏆 Match' if match else '⚽ Football'} in {lead}", "text": text,
+                        "url": f"https://nomadsaleh-bot.github.io/Family-apps/{kid.lower()}/"})
+    return out
+
+
+def football_days(now, days):
+    return [r for i in range(-1, days + 1) for r in football(now.astimezone(TZ).date() + dt.timedelta(days=i))]
 
 
 def next_time(r, now):
@@ -183,6 +221,10 @@ def run(window):
     k = key()
     now = dt.datetime.now(dt.timezone.utc)
     items = [r for r in load(k) if not r.get("paused")]
+    try:
+        items += football_days(now, 1)
+    except Exception as e:  # a mistake in the football files must never stop a medicine
+        print(f"football alerts skipped: {type(e).__name__}")
     fp = lambda r, loc: hmac.new(k, f"{r['id']}|{loc.isoformat()}".encode(), hashlib.sha256).hexdigest()[:20]
     done = sent_state()
     due = sorted(((loc, r) for r in items for loc in occurrences(r, now - LOOKBACK, now + dt.timedelta(minutes=window))
@@ -330,7 +372,8 @@ def main(argv):
         return print(f"{len(live)} reminders" + ("" if a.all else f" ({len(items) - len(live)} finished, --all to see them)"))
     if a.cmd == "next":
         n = int(a.rest[0]) if a.rest else 15
-        occ = sorted((loc, r) for r in items if not r.get("paused") for loc in occurrences(r, now, now + dt.timedelta(days=60)))[:n] if items else []
+        items = items + football_days(now, 21)
+        occ = sorted(((loc, r) for r in items if not r.get("paused") for loc in occurrences(r, now, now + dt.timedelta(days=60))), key=lambda x: x[0])[:n]
         for loc, r in occ:
             print(f"{fmt(loc):22} {r.get('kind','alert'):8} → {','.join(r['to']):16} {r.get('title') or TITLE[r.get('kind','alert')]} · {r.get('text','')}  ({r['id']})")
         return
