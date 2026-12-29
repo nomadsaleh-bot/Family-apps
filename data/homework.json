@@ -1,42 +1,6 @@
 [
  {
   "kid": "Rasheed",
-  "due": "2026-12-21",
-  "subject": "ARABE PN",
-  "text": "تم اليوم عمل مراجعة على دروس القراءة وتم حل تدريبات على القراءة والنحو",
-  "files": [],
-  "done": false,
-  "test": false
- },
- {
-  "kid": "Rasheed",
-  "due": "2026-12-21",
-  "subject": "ARABE PN",
-  "text": "تم اليوم عمل مراجعة على دروس القراءة وتم حل تدريبات على القراءة والنحو",
-  "files": [],
-  "done": false,
-  "test": false
- },
- {
-  "kid": "Rasheed",
-  "due": "2026-12-21",
-  "subject": "RELIGION PN",
-  "text": "برجاء إحضار كتاب الدين يوم الأحد القادم",
-  "files": [],
-  "done": false,
-  "test": false
- },
- {
-  "kid": "Soleiman",
-  "due": "2026-12-21",
-  "subject": "HISTOIRE-GEOGRAPHIE",
-  "text": "Examen Dnb Histoire-Géographie-Emc\nChapitre 1: la première guerre mondiale \nChapitre 2: régimes totalitaires et démocraties fragilisées ( France et espagne)\nChapitre 11: les aires urbaines en France \nThème 1 : les règles du jeu démocratique \nA étudier les dates, les documents travaillés en classe et la carte des aires urbaines",
-  "files": [],
-  "done": false,
-  "test": true
- },
- {
-  "kid": "Rasheed",
   "due": "2026-12-22",
   "subject": "MATHEMATIQUES",
   "text": "Evaluation sur chapitre 5: les fractions. Ci-joint des révisions avec les corrigés.",
