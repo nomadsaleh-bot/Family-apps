@@ -187,7 +187,7 @@ def deliver(r, loc):
     rec = []
     for p in r["to"]:
         try:
-            rid = push.send(p, title, text, kind, url=r.get("url") or APP, url_title="Open Nomad" if not r.get("url") else "Open", sound=r.get("sound"))
+            rid = push.send(p, title, text, kind, url=r.get("url") or APP, url_title="Open Nomad" if not r.get("url") else (r.get("url_title") or "Open"), sound=r.get("sound"))
             rec.append((p, rid))
         except Exception as e:
             print(f"send failed: {e}")

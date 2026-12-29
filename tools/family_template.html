@@ -263,13 +263,15 @@ function nextFor(kid) {
   return out.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]).slice(0, 2).map(x => `${rel(x[0])}: ${x[2]}`);
 }
 
+const okUrl = u => typeof u === 'string' && /^https:\/\/claude\.ai\//.test(u);
+
 function familyView() {
   const soon = add(today, 7), al = [];
   D.agenda.filter(a => a.start >= today && a.start <= soon && exam(a)).forEach(a => al.push([a.start, a.who, '📝', 'var(--bad)', a.title, rel(a.start) + (a.time ? ' · ' + a.time : '')]));
   D.homework.filter(h => h.test && h.due >= today && h.due <= soon).forEach(h => al.push([h.due, h.kid, sj(h.subject)[0], 'var(--bad)', sj(h.subject)[1] + ' test', rel(h.due)]));
-  (D.parentEvents || []).filter(e => e.date >= today && e.date <= add(today, 14)).forEach(e => al.push([e.date, 'You', e.icon || '📌', 'var(--warn)', e.title, rel(e.date) + (e.detail ? ' · ' + e.detail : '')]));
+  (D.parentEvents || []).filter(e => e.date >= today && e.date <= add(today, 14)).forEach(e => al.push([e.date, 'You', e.icon || '📌', 'var(--warn)', e.title, rel(e.date) + (e.detail ? ' · ' + e.detail : ''), e.url]));
   al.sort((a, b) => a[0].localeCompare(b[0]));
-  let h = `<h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small></div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
+  let h = `<h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small>${okUrl(a[6]) ? `<a class="file" href="${esc(a[6])}" target="_blank" rel="noopener"><span>📄</span><span>See the papers</span><span>↗</span></a>` : ''}</div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
   h += `<h2>🗓️ The next 7 days <small><span style="color:var(--r)">●</span> Rasheed &nbsp;<span style="color:var(--s)">●</span> Soleiman</small></h2><div class="week">`;
   for (let i = 0; i < 7; i++) {
     const d = add(today, i), dw = U(d).getUTCDay(), hol = D.agenda.find(a => a.start !== a.end && a.start <= d && a.end >= d), ch = [];
@@ -339,7 +341,7 @@ function calEvents() {
     else span(a.start, a.end, d => (a.who === 'Both' ? ['Rasheed', 'Soleiman'] : [a.who]).forEach(k => put(d, { l: k, x: exam(a), t: '📝 ' + a.title + (a.time ? ' · ' + a.time : '') })));
   });
   PH.forEach(([d, n]) => put(d, { l: 'eg', t: '🇪🇬 ' + n }));
-  (D.parentEvents || []).forEach(e => put(e.date, { l: 'me', x: /deadline/i.test(e.title), t: `${e.icon || '📌'} ${e.title}${e.detail ? ' · ' + e.detail : ''}` }));
+  (D.parentEvents || []).forEach(e => put(e.date, { l: 'me', x: /deadline/i.test(e.title), t: `${e.icon || '📌'} ${e.title}${e.detail ? ' · ' + e.detail : ''}`, u: e.url }));
   D.homework.forEach(h => put(h.due, { l: h.kid, x: h.test, t: `${sj(h.subject)[0]} ${sj(h.subject)[1]} ${h.test ? 'test' : 'homework due'}` }));
   for (let d = Y0; d <= Y1; d = add(d, 1)) fbOn(d).forEach(f => put(d, { l: 'fb', who: f.kid, x: f.match, t: `${f.kid} · ${fbLabel(f)}` }));
   return E;
@@ -373,7 +375,7 @@ function calView() {
   }
   h += `</div>`;
   const sel = (E[SEL] || []).filter(e => on(e.l));
-  h += `<div class="dp" aria-live="polite"><b class="h">${SEL === today ? 'Today · ' : ''}${fmt(SEL)} ${U(SEL).getUTCFullYear()}</b>` + (sel.length ? sel.map(e => `<div class="it"><span class="dot" style="--t:${LAYERS.find(x => x[0] === e.l)[2]}"></span><span dir="auto">${esc(T(e.t))}${e.who && e.l === 'off' && e.who !== 'Both' ? ' · ' + e.who : ''}</span></div>`).join('') : `<div class="it" style="color:var(--mute)">${[5, 6].includes(U(SEL).getUTCDay()) ? 'Weekend' : 'Normal school day'} · nothing on the layers you picked</div>`) + `</div>`;
+  h += `<div class="dp" aria-live="polite"><b class="h">${SEL === today ? 'Today · ' : ''}${fmt(SEL)} ${U(SEL).getUTCFullYear()}</b>` + (sel.length ? sel.map(e => `<div class="it"><span class="dot" style="--t:${LAYERS.find(x => x[0] === e.l)[2]}"></span><span dir="auto">${esc(T(e.t))}${e.who && e.l === 'off' && e.who !== 'Both' ? ' · ' + e.who : ''}${okUrl(e.u) ? ` · <a href="${esc(e.u)}" target="_blank" rel="noopener">📄 See the papers ↗</a>` : ''}</span></div>`).join('') : `<div class="it" style="color:var(--mute)">${[5, 6].includes(U(SEL).getUTCDay()) ? 'Weekend' : 'Normal school day'} · nothing on the layers you picked</div>`) + `</div>`;
   const brk = D.agenda.filter(a => a.start !== a.end && !exam(a) && a.end >= today);
   h += `<h2>🏖️ Coming breaks</h2><div class="brk">` + brk.map(a => { const n = Math.round((U(a.end) - U(a.start)) / 864e5) + 1; return `<div class="ci k-b"><div class="pg"><div class="m">${MO[U(a.start).getUTCMonth()]}</div><div class="d">${U(a.start).getUTCDate()}</div></div><div><b>${esc(a.title)}</b><small>${fmt(a.start)} → ${fmt(a.end)} · ${n} days</small></div></div>`; }).join('') + `</div>`;
   h += `<p style="color:var(--mute);font-size:13px;margin-top:14px">School days off, exams and homework come from Pronote, which only lists them from now on. Egypt holidays are the national dates: ≈ means it depends on the moon, and the school can move a day off (for example Police Day off on 28 Jan).</p>`;
