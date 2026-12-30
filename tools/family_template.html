@@ -64,6 +64,8 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .day{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;min-height:150px}
 .day.today{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 0 24px color-mix(in srgb,var(--a) 25%,transparent)}
+.day.today .chip{font-size:14px;padding:8px 10px}.day.today .dn{color:var(--a);font-weight:700}
+h2.first{margin-top:18px}
 .day.off{background:color-mix(in srgb,var(--a) 6%,var(--s1))}
 .dn{font-size:12px;color:var(--mute)}.dd{font:400 26px/1 Anton,Impact,sans-serif;margin-bottom:4px}
 .chip{display:block;border-radius:10px;padding:6px 8px;font-size:12.5px;line-height:1.3;background:color-mix(in srgb,var(--k) 14%,var(--s1));border-left:3px solid var(--k)}
@@ -114,7 +116,7 @@ h2 small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--t)}
 .empty{color:var(--mute);text-align:center;padding:16px}
 footer{color:#5c5c66;font-size:13px;text-align:center;margin-top:30px}
-@media(max-width:760px){.week{grid-template-columns:1fr}.day{min-height:0;display:grid;grid-template-columns:78px 1fr;column-gap:10px}.day .dn,.day .dd{grid-column:1}.day>.chip,.day>.empty{grid-column:2}.day>.chip:first-of-type{grid-row:1}}
+@media(max-width:760px){.hd{flex-wrap:nowrap;align-items:flex-start}.hd>div:first-child{flex:1;min-width:0}.hd .date{display:none}.tools .ghost{white-space:nowrap}.hd h1{font-size:40px;margin-top:4px}.tools .ghost{padding:8px 10px;font-size:13px;min-height:40px}.hd .upd{font-size:12px}nav{margin-top:10px}h2.first{margin-top:12px}.week{grid-template-columns:1fr}.day{min-height:0;display:grid;grid-template-columns:78px 1fr;column-gap:10px}.day .dn,.day .dd{grid-column:1}.day>.chip,.day>.empty{grid-column:2}.day>.chip:first-of-type{grid-row:1}}
 @media(min-width:761px){nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin:18px 0 0;padding:0}}
 /* year calendar */
 .layers{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
@@ -229,7 +231,7 @@ const SUBJ = {MATHEMATIQUES:['📐','Maths','#3b82f6'],FRANCAIS:['📖','França
 const sj = s => SUBJ[s] || ['📘', s, '#64748b'];
 const KC = { Rasheed: 'k-r', Soleiman: 'k-s', Both: 'k-b', You: 'k-b' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T = s => String(s ?? '').replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) => { h = +h; return `${h % 12 || 12}:${mi} ${h < 12 ? 'AM' : 'PM'}`; });
+const T = s => /\b[AP]M\b/.test(String(s ?? '')) ? String(s) : String(s ?? '').replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) => { h = +h; return `${h % 12 || 12}:${mi} ${h < 12 ? 'AM' : 'PM'}`; });
 const pad = n => String(n).padStart(2, '0');
 const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const U = s => new Date(s + 'T00:00:00Z');
@@ -271,8 +273,7 @@ function familyView() {
   D.homework.filter(h => h.test && h.due >= today && h.due <= soon).forEach(h => al.push([h.due, h.kid, sj(h.subject)[0], 'var(--bad)', sj(h.subject)[1] + ' test', rel(h.due)]));
   (D.parentEvents || []).filter(e => e.date >= today && e.date <= add(today, 14)).forEach(e => al.push([e.date, 'You', e.icon || '📌', 'var(--warn)', e.title, rel(e.date) + (e.detail ? ' · ' + e.detail : ''), e.url]));
   al.sort((a, b) => a[0].localeCompare(b[0]));
-  let h = `<h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small>${okUrl(a[6]) ? `<a class="file" href="${esc(a[6])}" target="_blank" rel="noopener"><span>📄</span><span>See the papers</span><span>↗</span></a>` : ''}</div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
-  h += `<h2>🗓️ The next 7 days <small><span style="color:var(--r)">●</span> Rasheed &nbsp;<span style="color:var(--s)">●</span> Soleiman</small></h2><div class="week">`;
+  let h = `<h2 class="first">🗓️ The next 7 days <small><span style="color:var(--r)">●</span> Rasheed &nbsp;<span style="color:var(--s)">●</span> Soleiman</small></h2><div class="week">`;
   for (let i = 0; i < 7; i++) {
     const d = add(today, i), dw = U(d).getUTCDay(), hol = D.agenda.find(a => a.start !== a.end && a.start <= d && a.end >= d), ch = [];
     if (hol) ch.push(['0', 'k-b', '', '🏖️ ' + (hol.start === d ? hol.title : 'Holiday')]);
@@ -283,7 +284,8 @@ function familyView() {
     ch.sort((a, b) => a[0].localeCompare(b[0]));
     h += `<div class="day${i === 0 ? ' today' : ''}${hol ? ' off' : ''}"><div class="dn">${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DN[dw]}</div><div class="dd">${U(d).getUTCDate()} ${MO[U(d).getUTCMonth()]}</div>${ch.length ? ch.map(c => `<span class="chip ${c[1]}"><b>${esc(c[2])}</b>${esc(T(c[3]))}</span>`).join('') : '<span class="empty" style="padding:0;text-align:left">Free day</span>'}</div>`;
   }
-  h += `</div><h2>👦 The boys</h2><div class="grid2">`;
+  h += `</div><h2>🔔 Needs attention <small>this week</small></h2>` + (al.length ? al.map(a => `<div class="card al"><div class="ic" style="--t:${a[3]}">${a[2]}</div><div class="tx">${esc(T(a[4]))}<small>${esc(T(a[5]))}</small>${okUrl(a[6]) ? `<a class="file" href="${esc(a[6])}" target="_blank" rel="noopener"><span>📄</span><span>See the papers</span><span>↗</span></a>` : ''}</div><span class="who ${KC[a[1]]}">${esc(a[1])}</span></div>`).join('') : '<div class="card empty">All clear this week 🎉</div>');
+  h += `<h2>👦 The boys</h2><div class="grid2">`;
   [['Rasheed', '6ème · 6B'], ['Soleiman', '3ème · 3C']].forEach(([k, c]) => {
     const s = summary(k);
     h += `<div class="card boy ${KC[k]}"><div class="boyhd"><div class="big">${k[0]}</div><div><b>${k}</b><small>${c}</small></div></div>
@@ -401,10 +403,11 @@ function show() {
   $('lock').hidden = true; $('app').hidden = false;
   $('today').textContent = `${DN[now.getDay()]} ${now.getDate()} ${MO[now.getMonth()]} · ${now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening'}`;
   updLine($('upd'), D.updated, D.updatedIso);
-  let t = 'family'; try { t = localStorage.getItem('family-app-tab') || 'family'; } catch (_) {}
-  render(['family', 'Rasheed', 'Soleiman', 'cal'].includes(t) ? t : 'family');
+  render('family'); window.scrollTo(0, 0);  // parent's rule: always open on the next 7 days
 }
 tryStored().then(ok => ok ? show() : $('pw').focus());
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (D && Date.now() - hiddenAt > 5 * 60000) { render('family'); window.scrollTo(0, 0); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=2').catch(() => {});
 }
 </script>
