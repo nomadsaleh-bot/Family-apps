@@ -1,33 +1,6 @@
 [
  {
   "kid": "Rasheed",
-  "due": "2026-12-22",
-  "subject": "MATHEMATIQUES",
-  "text": "Evaluation sur chapitre 5: les fractions. Ci-joint des révisions avec les corrigés.",
-  "files": [
-   "correction de la révision 1.pdf",
-   "correction de la révision 2.pdf",
-   "correction de la révision 3.pdf",
-   "correction du devoir 1.pdf",
-   "correction du devoir 2.pdf",
-   "correction du devoir 3.pdf",
-   "devoir fractions.pdf",
-   "Revision_fractions.pdf"
-  ],
-  "done": false,
-  "test": true
- },
- {
-  "kid": "Rasheed",
-  "due": "2026-12-22",
-  "subject": "ARABE PN",
-  "text": "تم اليوم مراجعة شاملة وتم التركيز على الأسىلة المقالية وكيفية التعامل معها والاهتمام الخاص بالقواعد النحوية وكيفية الإعراب والتفريق بين الأفعال الناسخة والحروف  الناسخة وعملهما وكذلك التدريبا على كتابة التعبير وتم حل نموذج شامل من كتاب الوزارة",
-  "files": [],
-  "done": false,
-  "test": false
- },
- {
-  "kid": "Rasheed",
   "due": "2027-01-10",
   "subject": "TECHNOLOGIE",
   "text": "evaluation sur el chapitre des objets techniques: réviser les deux synthèses",
