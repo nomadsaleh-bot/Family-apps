@@ -16,7 +16,7 @@ Change the list (any Claude chat; needs FAMILY_APP_PASSWORD from the private sec
   Add --no-push to only write the file.
 
 Options: --to a,b   --kind alert|ring|alarm|medicine   --at "YYYY-MM-DD HH:MM" (one time)   --times HH:MM,HH:MM
-         --days sun,mon,... (default every day)   --dates YYYY-MM-DD,...   --from / --until YYYY-MM-DD
+         --days sun,mon,... (default every day)   --monthly 2,3 (days of every month, 1-28, never ends)   --dates YYYY-MM-DD,...   --from / --until YYYY-MM-DD
          --title   --text   --url   --sound (Pushover sound name; alarms default to the long "persistent")   --escalate-to nomad --after 15 --escalate-kind alert|alarm   --cc-kind alert|alarm|none
          A boy's medicine is always an alarm on his phone; by default the parent gets a one-beep note at the same time (cc)
          and an ALARM if the boy hasn't acknowledged after 15 min (so he can call him). If the parent asks for an alarm at medicine time too:
@@ -89,7 +89,7 @@ def occurrences(r, start, end):
         dates = set(r.get("dates") or [])
         d = d0
         while d <= d1:
-            ok = d.isoformat() in dates if dates else DAYS[d.weekday()] in (r.get("days") or DAYS)
+            ok = d.isoformat() in dates if dates else d.day in r["monthly"] if r.get("monthly") else DAYS[d.weekday()] in (r.get("days") or DAYS)
             if ok:
                 for t in r.get("times", []):
                     h, m = map(int, t.split(":"))
@@ -263,7 +263,7 @@ def parse_args(argv):
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("cmd")
     ap.add_argument("rest", nargs="*")
-    for o in ("to", "kind", "at", "times", "days", "dates", "from", "until", "title", "text", "url", "sound", "escalate-to", "escalate-kind", "after", "cc-kind", "window"):
+    for o in ("to", "kind", "at", "times", "days", "dates", "monthly", "from", "until", "title", "text", "url", "sound", "escalate-to", "escalate-kind", "after", "cc-kind", "window"):
         ap.add_argument("--" + o)
     for f in ("no-push", "clear-until", "clear-from", "all"):
         ap.add_argument("--" + f, action="store_true")
@@ -282,7 +282,7 @@ def apply(r, a):
         r["kind"] = a.kind
     if a.at:
         r["at"] = dt.datetime.fromisoformat(a.at.replace(" ", "T")).strftime("%Y-%m-%dT%H:%M")
-        for f in ("times", "days", "dates", "from", "until"):
+        for f in ("times", "days", "dates", "monthly", "from", "until"):
             r.pop(f, None)
     if a.times:
         r["times"] = [dt.time.fromisoformat(t.strip().zfill(5)).strftime("%H:%M") for t in a.times.split(",")]
@@ -291,6 +291,16 @@ def apply(r, a):
         r["days"] = DAYS if a.days in ("daily", "every") else [d.strip().lower()[:3] for d in a.days.split(",")]
     if a.dates:
         r["dates"] = [dt.date.fromisoformat(d.strip()).isoformat() for d in a.dates.split(",")]
+    if a.monthly:
+        r["monthly"] = sorted({int(d) for d in a.monthly.split(",")})
+        if not all(1 <= d <= 28 for d in r["monthly"]):
+            sys.exit("--monthly takes days from 1 to 28, so that every month has them")
+    picked = [f for f in ("days", "dates", "monthly") if getattr(a, f)]
+    if len(picked) > 1:
+        sys.exit("Use only one of --days, --dates, --monthly")
+    if picked:  # the newest choice replaces the older one
+        for f in {"days", "dates", "monthly"} - set(picked):
+            r.pop(f, None)
     for f in ("from", "until"):
         v = getattr(a, f)
         if v:
@@ -340,6 +350,7 @@ def publish(msg):
 def show(r, now):
     nt = next_time(r, now)
     when = r.get("at") and "once" or f"{','.join(r['times'])} " + ("on " + ",".join(r["dates"]) if r.get("dates") else
+           "on day " + ",".join(map(str, r["monthly"])) + " of every month" if r.get("monthly") else
            ("daily" if (r.get("days") or DAYS) == DAYS else ",".join(r["days"])))
     lim = " ".join(x for x in (r.get("from") and f"from {r['from']}", r.get("until") and f"until {r['until']}") if x)
     st = "PAUSED" if r.get("paused") else (f"next {fmt(nt)}" if nt else "finished")
